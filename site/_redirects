@@ -1,0 +1,22 @@
+# Cloudflare Pages _redirects — 301 from every old .html address to its clean path
+# Generated 2026-12-03 from the live site: each old URL was requested and answered 308 to the target below.
+# Fragments are preserved by the browser automatically (e.g. /media.html#recordings -> /media#recordings).
+
+/index.html            /                      301
+/wissa.html            /wissa                 301
+/agabius.html          /agabius               301
+/boktor.html           /boktor                301
+/diocese.html          /diocese               301
+/media.html            /media                 301
+/sources.html          /sources               301
+/about.html            /about                 301
+/search.html           /search                301
+/en/index.html         /en/                   301
+/en/wissa.html         /en/wissa              301
+/en/agabius.html       /en/agabius            301
+/en/boktor.html        /en/boktor             301
+/en/diocese.html       /en/diocese            301
+/en/media.html         /en/media              301
+/en/sources.html       /en/sources            301
+/en/about.html         /en/about              301
+/en/search.html        /en/search             301
