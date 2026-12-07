@@ -1,0 +1,53 @@
+name: Seed static export into site
+
+on:
+  push:
+    branches: [seed-export]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the seed branch
+        uses: actions/checkout@v4
+        with:
+          ref: seed-export
+
+      - name: Fetch the static export and unpack it into site/
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://drive.google.com/uc?export=download&id=1fn3e_iLd09hYyWK7D5G5itm66aF7RQzW" -o /tmp/export.tar.gz
+          echo "03b603edc240e5e00a8aec96bc54e802cb8a3a3d9787128ee5581a9c5bf431c7  /tmp/export.tar.gz" | sha256sum -c -
+          mkdir -p site
+          tar -xzf /tmp/export.tar.gz -C site
+          test -f site/index.html
+          test -f site/_redirects
+          test -f site/search.json
+          echo "files unpacked into site/: $(find site -type f | wc -l)"
+
+      - name: Drop the Drive-bridge leftovers
+        run: |
+          set -euo pipefail
+          git rm -q --ignore-unmatch 1-package.json || true
+          rm -f 1-package.json
+          git rm -q --ignore-unmatch site/27-part-0.bin site/1-part-1.bin || true
+          rm -f site/27-part-0.bin site/1-part-1.bin
+          git rm -q --ignore-unmatch site/photos/25-boktor-portrait.jpg || true
+          rm -f site/photos/25-boktor-portrait.jpg
+
+      - name: Commit the files and retire this workflow
+        run: |
+          set -euo pipefail
+          git config user.name "wissa-archive-seed"
+          git config user.email "noreply@github.com"
+          wf=$(ls .github/workflows | grep 'seed-export' || true)
+          if [ -n "$wf" ]; then git rm -q ".github/workflows/$wf"; fi
+          git add -A site
+          git add -A .github/workflows
+          git status --short | head -100
+          git commit -m "Move the 70 archive files into site/ and remove the Drive-bridge leftovers"
+          git push origin HEAD:seed-export
