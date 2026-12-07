@@ -1,10 +1,10 @@
-@font-face{font-family:'Amiri';src:url('fonts/Amiri-Regular.ttf');font-weight:400}
-@font-face{font-family:'Amiri';src:url('fonts/Amiri-Bold.ttf');font-weight:700}
-@font-face{font-family:'Plex';src:url('fonts/IBMPlexSansArabic-Light.ttf');font-weight:300}
-@font-face{font-family:'Plex';src:url('fonts/IBMPlexSansArabic-Regular.ttf');font-weight:400}
-@font-face{font-family:'Plex';src:url('fonts/IBMPlexSansArabic-Medium.ttf');font-weight:500}
-@font-face{font-family:'Plex';src:url('fonts/IBMPlexSansArabic-SemiBold.ttf');font-weight:600}
-@font-face{font-family:'Plex';src:url('fonts/IBMPlexSansArabic-Bold.ttf');font-weight:700}
+@font-face{font-family:'Amiri';src:url('../fonts/Amiri-Regular.ttf');font-weight:400}
+@font-face{font-family:'Amiri';src:url('../fonts/Amiri-Bold.ttf');font-weight:700}
+@font-face{font-family:'Plex';src:url('../fonts/IBMPlexSansArabic-Light.ttf');font-weight:300}
+@font-face{font-family:'Plex';src:url('../fonts/IBMPlexSansArabic-Regular.ttf');font-weight:400}
+@font-face{font-family:'Plex';src:url('../fonts/IBMPlexSansArabic-Medium.ttf');font-weight:500}
+@font-face{font-family:'Plex';src:url('../fonts/IBMPlexSansArabic-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'Plex';src:url('../fonts/IBMPlexSansArabic-Bold.ttf');font-weight:700}
 :root{
   --paper:#FBFAF6; --ink:#17332B; --ink2:#5A6E66; --jade:#0E6A55; --mint:#E8F1EC;
   --sand:#F4EEE3; --copper:#B4693A; --line:#E1E6E1; --white:#fff;
