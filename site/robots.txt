@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wissasobhy.com/sitemap.xml
+Sitemap: https://abonawessa.pages.dev/sitemap.xml
