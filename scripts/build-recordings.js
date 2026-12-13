@@ -1,0 +1,233 @@
+#!/usr/bin/env node
+/**
+ * يبني سجل تسجيلات موحّد (data/recordings.json) من صفحة site/media.html الحالية،
+ * ثم يولّد صفحة لكل تسجيل في site/recordings/<slug>.html بنفس قشرة الموقع.
+ *
+ * التشغيل: node scripts/build-recordings.js
+ * (Cloudflare Pages ينشر site/ كما هي، فالصفحات المولّدة تُرفع في الكوميت.)
+ *
+ * قواعد البيانات: لا نضيف تاريخًا أو مكانًا غير موجود في المصدر.
+ * المكان يُستنتج من العنوان فقط ويُعلَّم placeFromTitle: true.
+ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const SITE = path.join(ROOT, 'site');
+const ORIGIN = 'https://abonawessa.pages.dev';
+const DATA_OUT = path.join(ROOT, 'data', 'recordings.json');
+const PAGES_DIR = path.join(SITE, 'recordings');
+
+const AR_DIGITS = { '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9' };
+const toLatin = (s) => String(s || '').replace(/[٠-٩]/g, (d) => AR_DIGITS[d]);
+
+function stripTags(s) {
+  return String(s || '').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/↗/g, '').replace(/\s+/g, ' ').trim();
+}
+function slugify(s) {
+  return String(s || '')
+    .replace(/[\u064B-\u0652\u0670]/g, '')
+    .replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 70) || 'recording';
+}
+
+// ---------- 1) استخراج التسجيلات من media.html ----------
+function extractFromMedia(html) {
+  const out = [];
+  const re = /<div class="ms">([\s\S]*?)<\/div><\/div>/g;
+  let m;
+  let group = null;
+  let lastIndex = 0;
+  while ((m = re.exec(html)) !== null) {
+    // آخر <h3> قبل هذا الصف (خارج ms) هو عنوان المجموعة
+    const before = html.slice(0, m.index);
+    const heads = [...before.matchAll(/<h3>([\s\S]*?)<\/h3>/g)];
+    const candidate = heads.length ? stripTags(heads[heads.length - 1][1]) : null;
+    // عناوين المجموعات في الصفحة تأتي قبل الصفوف مباشرة داخل <section>
+    if (candidate) group = candidate;
+
+    const block = m[1];
+    const link = block.match(/href="(https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11}))"/);
+    if (!link) continue;
+    const id = link[2];
+    const title = stripTags((block.match(/<a [^>]*>([\s\S]*?)<\/a>/) || [, ''])[1]);
+    const meta = stripTags((block.match(/<time>([\s\S]*?)<\/time>/) || [, ''])[1]);
+    const desc = stripTags((block.match(/<p>([\s\S]*?)<\/p>/) || [, ''])[1]);
+    const thumb = (block.match(/src="(\/photos\/[^"]+)"/) || [, ''])[1];
+    out.push({
+      id: 'yt-' + id,
+      youtubeId: id,
+      title,
+      group: group || 'تسجيلات',
+      duration: meta.replace(/^يوتيوب\s*·\s*/, '').replace(/^يوتيوب/, '').trim() || null,
+      description: desc || null,
+      thumbnail: thumb || null,
+      url: link[1],
+      date: null,
+      place: null,
+      placeFromTitle: false,
+      sourceId: null
+    });
+    lastIndex = m.index + m[0].length;
+  }
+  return out;
+}
+
+// ---------- 2) استنتاج المكان من العنوان (معلَّم) ----------
+const PLACES = [
+  { key: 'ديرمواس', label: 'ديرمواس' },
+  { key: 'دلجا', label: 'دلجا' },
+  { key: 'طنطا', label: 'طنطا' },
+  { key: 'المحرق', label: 'دير المحرق' }
+];
+function inferPlace(rec) {
+  if (rec.place) return;
+  const hay = (rec.title || '') + ' ' + (rec.group || '');
+  for (const p of PLACES) {
+    if (hay.includes(p.key)) { rec.place = p.label; rec.placeFromTitle = true; return; }
+  }
+}
+
+// ---------- 3) قشرة الصفحة من صفحة قائمة ----------
+function shell(file) {
+  const html = fs.readFileSync(path.join(SITE, file), 'utf8');
+  const headStart = html.indexOf('<head>');
+  const mainStart = html.indexOf('<main');
+  const firstSection = html.indexOf('<section', mainStart);
+  const mainEnd = html.indexOf('</main>');
+  const footEnd = html.indexOf('</body>');
+  return {
+    head: html.slice(html.indexOf('<head>') + '<head>'.length, mainStart),
+    header: html.slice(mainStart, html.indexOf('</header>', mainStart) + '</header>'.length),
+    footer: html.slice(mainEnd + '</main>'.length, footEnd)
+  };
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function recordPage(rec, all, sh) {
+  const slug = rec.id;
+  const url = ORIGIN + '/recordings/' + slug;
+  const title = rec.title;
+  const desc = rec.description || (title + ' — تسجيل من قنوات الناشرين على يوتيوب، محفوظ في أرشيف القمص ويصا صبحي تادرس.');
+  const metaBits = [];
+  if (rec.date) metaBits.push('<span>' + esc(rec.date) + '</span>');
+  if (rec.place) metaBits.push('<span>' + esc(rec.place) + (rec.placeFromTitle ? ' <em class="src-note">(من العنوان)</em>' : '') + '</span>');
+  if (rec.duration) metaBits.push('<span>' + esc(rec.duration) + '</span>');
+
+  const related = all.filter(r => r.group === rec.group && r.id !== rec.id).slice(0, 4);
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    '@id': url + '#video',
+    name: title,
+    description: desc,
+    url,
+    embedUrl: 'https://www.youtube-nocookie.com/embed/' + rec.youtubeId,
+    contentUrl: rec.url,
+    thumbnailUrl: rec.thumbnail ? ORIGIN + rec.thumbnail : undefined,
+    isPartOf: { '@type': 'CollectionPage', '@id': ORIGIN + '/media#collection' },
+    about: { '@id': ORIGIN + '/wissa#person' }
+  };
+  const bc = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: ORIGIN + '/' },
+      { '@type': 'ListItem', position: 2, name: 'الصور والتسجيلات', item: ORIGIN + '/media' },
+      { '@type': 'ListItem', position: 3, name: title, item: url }
+    ]
+  };
+
+  // رأس الصفحة: نعيد استخدام القشرة ونستبدل العنوان والوصف والكانونيكال
+  let head = sh.head
+    .replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(title) + ' | أرشيف القمص ويصا صبحي تادرس</title>')
+    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(desc.slice(0, 180)) + '">')
+    .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + url + '">')
+    .replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\s*/g, '')
+    .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + url + '">')
+    .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(title) + '">')
+    .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(desc.slice(0, 180)) + '">');
+
+  return `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>${head}<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify(bc)}</script>
+</head>
+<body>
+<div class="arch-site">
+<div class="wrap"><nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a> <span>/</span> <a href="/media">الصور والتسجيلات</a> <span>/</span> <span>${esc(title)}</span></nav></div>
+<section class="block" id="rec">
+  <div class="wrap">
+    <p class="kicker">${esc(rec.group)}</p>
+    <h1>${esc(title)}</h1>
+    <div class="rec-meta">${metaBits.join('')}</div>
+    <div class="player" data-yt="${esc(rec.youtubeId)}">
+      ${rec.thumbnail ? `<img src="${esc(rec.thumbnail)}" alt="${esc(title)}" width="1280" height="720">` : ''}
+      <button type="button" class="play" aria-label="تشغيل التسجيل">▶ تشغيل</button>
+    </div>
+    <p class="rec-desc">${esc(desc)}</p>
+    <ul class="rec-links">
+      <li><a href="${esc(rec.url)}" rel="noopener">فتح التسجيل على يوتيوب ↗</a></li>
+      <li><a href="/media">كل التسجيلات في الأرشيف</a></li>
+    </ul>
+    ${related.length ? `<h2>تسجيلات أخرى من «${esc(rec.group)}»</h2><ul class="rec-related">${related.map(r => `<li><a href="/recordings/${r.id}">${esc(r.title)}</a></li>`).join('')}</ul>` : ''}
+  </div>
+</section>
+${sh.footer}
+</div>
+<script>
+(function(){
+  var box=document.querySelector('.player'); if(!box) return;
+  var btn=box.querySelector('.play'); if(!btn) return;
+  btn.addEventListener('click',function(){
+    var id=box.getAttribute('data-yt');
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+    f.title='مشغل التسجيل'; f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'; f.allowFullscreen=true;
+    f.setAttribute('loading','lazy'); box.innerHTML=''; box.appendChild(f); box.classList.add('playing');
+  });
+})();
+</script>
+</body></html>`;
+}
+
+// ---------- تنفيذ ----------
+const mediaHtml = fs.readFileSync(path.join(SITE, 'media.html'), 'utf8');
+const recs = extractFromMedia(mediaHtml);
+recs.forEach(inferPlace);
+
+const existing = fs.existsSync(DATA_OUT) ? JSON.parse(fs.readFileSync(DATA_OUT, 'utf8')) : { version: '1.0', items: [] };
+const byId = new Map(existing.items.map(r => [r.id, r]));
+let added = 0;
+for (const r of recs) {
+  const prev = byId.get(r.id);
+  if (!prev) { byId.set(r.id, r); added++; continue; }
+  // احتفظ بالحقول المُثراة يدويًا (تاريخ/مكان/وصف موثّق) وحدّث الباقي
+  byId.set(r.id, Object.assign({}, prev, {
+    title: r.title || prev.title,
+    group: r.group || prev.group,
+    duration: r.duration || prev.duration,
+    thumbnail: r.thumbnail || prev.thumbnail,
+    url: r.url || prev.url,
+    description: prev.description || r.description
+  }));
+}
+const items = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
+fs.writeFileSync(DATA_OUT, JSON.stringify({ version: '1.0', generated: new Date().toISOString().slice(0, 10), count: items.length, items }, null, 1) + '\n');
+
+// الصفحات
+fs.mkdirSync(PAGES_DIR, { recursive: true });
+const sh = shell('about.html');
+let written = 0;
+for (const rec of items) {
+  fs.writeFileSync(path.join(PAGES_DIR, rec.id + '.html'), recordPage(rec, items, sh));
+  written++;
+}
+console.log('سجل التسجيلات:', items.length, 'عنصر (جديد:', added, ') — صفحات مولّدة:', written);
