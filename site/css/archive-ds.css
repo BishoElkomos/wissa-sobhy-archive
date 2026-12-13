@@ -165,3 +165,5 @@
   .arch-site .player .play{width:96px;height:96px;font-size:14px}
   .arch-site .rec-desc{font-size:17px}
 }
+.arch-site .ms .rec-link{margin:6px 0 0;font-size:13px}
+.arch-site .ms .rec-link a{color:var(--jade);border-bottom:1px solid rgba(14,106,85,.3);font-weight:600}
