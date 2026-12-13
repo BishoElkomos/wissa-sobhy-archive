@@ -53,7 +53,8 @@ function extractFromMedia(html) {
     const link = block.match(/href="(https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11}))"/);
     if (!link) continue;
     const id = link[2];
-    const title = stripTags((block.match(/<a [^>]*>([\s\S]*?)<\/a>/) || [, ''])[1]);
+    let title = stripTags((block.match(/<a [^>]*>([\s\S]*?)<\/a>/) || [, ''])[1]);
+    title = title.split(' - Channel:')[0].replace(/\s*-\s*Published:.*$/, '').replace(/\s*-\s*Duration:.*$/, '').trim();
     const meta = stripTags((block.match(/<time>([\s\S]*?)<\/time>/) || [, ''])[1]);
     const desc = stripTags((block.match(/<p>([\s\S]*?)<\/p>/) || [, ''])[1]);
     const thumb = (block.match(/src="(\/photos\/[^"]+)"/) || [, ''])[1];
@@ -179,7 +180,7 @@ function recordPage(rec, all, sh) {
     <h1>${esc(title)}</h1>
     <div class="rec-meta">${metaBits.join('')}</div>
     <div class="player" data-yt="${esc(rec.youtubeId)}">
-      ${rec.thumbnail ? `<img src="${esc(rec.thumbnail)}" alt="${esc(title)}" width="1280" height="720">` : ''}
+      ${rec.thumbnail && fs.existsSync(path.join(SITE, rec.thumbnail.replace(/^\//, ''))) ? `<img src="${esc(rec.thumbnail)}" alt="${esc(title)}" width="1280" height="720">` : ''}
       <button type="button" class="play" aria-label="تشغيل التسجيل">▶ تشغيل</button>
     </div>
     <p class="rec-desc">${esc(desc)}</p>
@@ -207,6 +208,52 @@ ${sh.footer}
 })();
 </script>
 </body></html>`;
+}
+
+// ---------- ربط صفحة كل تسجيل من قائمة media ----------
+function patchMediaLinks() {
+  const file = path.join(SITE, 'media.html');
+  let html = fs.readFileSync(file, 'utf8');
+  let added = 0;
+  html = html.replace(/<div class="ms">([\s\S]*?)<\/div><\/div>/g, (row) => {
+    const m = row.match(/youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})/);
+    if (!m) return row;
+    const id = m[1];
+    if (row.includes('/recordings/yt-' + id)) return row;
+    const link = '<p class="rec-link"><a href="/recordings/yt-' + id + '">صفحة التسجيل ←</a></p>';
+    added++;
+    return row.replace(/<\/div><\/div>$/, link + '</div></div>');
+  });
+  if (added) fs.writeFileSync(file, html);
+  return added;
+}
+
+// ---------- قسم إضافي في media للتسجيلات اللي لسه مش في القائمة ----------
+function appendMissingSection(all) {
+  const file = path.join(SITE, 'media.html');
+  let html = fs.readFileSync(file, 'utf8');
+  // أزل أي قسم مولّد سابقًا ثم أعد بناءه
+  html = html.replace(/<section class="block" id="more-recordings">[\s\S]*?<\/section>\n?/, '');
+  const present = new Set([...html.matchAll(/youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})/g)].map(m => m[1]));
+  const missing = all.filter(r => !present.has(r.youtubeId));
+  if (!missing.length) return 0;
+  const rows = missing.map(r => {
+    const bits = [];
+    if (r.publishedAt) bits.push(r.publishedAt);
+    if (r.duration && /^[0-9٠-٩]+\s*(س|د|ث)/.test(r.duration)) bits.push(r.duration);
+    const uniq = [...new Set(bits)];
+    const thumbOk = r.thumbnail && fs.existsSync(path.join(SITE, r.thumbnail.replace(/^\//, '')));
+    return '<div class="ms">' + (thumbOk ? '<img class="ms-thumb" src="' + esc(r.thumbnail) + '" alt="" loading="lazy">' : '') +
+      '<div class="ms-body"><time>' + esc(uniq.join(' · ') || 'يوتيوب') + '</time>' +
+      '<h3><a href="/recordings/' + esc(r.id) + '">' + esc(r.title) + '</a></h3>' +
+      '<p class="rec-link"><a href="' + esc(r.url) + '" rel="noopener">على يوتيوب ↗</a></p></div></div>';
+  }).join('\n');
+  const section = '<section class="block" id="more-recordings"><div class="wrap">' +
+    '<p class="kicker">قناة Smile Sense Photography</p><h2>تسجيلات أخرى في الأرشيف</h2>' +
+    '<p>كل تسجيل له صفحة مستقلة فيها مشغله وبياناته من مصدره.</p>' + rows + '</div></section>';
+  html = html.replace('</main>', section + '\n</main>');
+  fs.writeFileSync(file, html);
+  return missing.length;
 }
 
 // ---------- تنفيذ ----------
@@ -241,4 +288,6 @@ for (const rec of items) {
   fs.writeFileSync(path.join(PAGES_DIR, rec.id + '.html'), recordPage(rec, items, sh));
   written++;
 }
-console.log('سجل التسجيلات:', items.length, 'عنصر (جديد:', added, ') — صفحات مولّدة:', written);
+const linked = patchMediaLinks();
+const extra = appendMissingSection(items);
+console.log('سجل التسجيلات:', items.length, 'عنصر (جديد:', added, ') — صفحات مولّدة:', written, '— روابط مضافة في media:', linked, '— صفوف جديدة في media:', extra);
