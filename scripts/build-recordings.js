@@ -114,9 +114,19 @@ function recordPage(rec, all, sh) {
   const slug = rec.id;
   const url = ORIGIN + '/recordings/' + slug;
   const title = rec.title;
-  const desc = rec.description || (title + ' — تسجيل من قنوات الناشرين على يوتيوب، محفوظ في أرشيف القمص ويصا صبحي تادرس.');
+  const desc = rec.descriptionSource || rec.description || (title + ' — تسجيل من قنوات الناشرين على يوتيوب، محفوظ في أرشيف القمص ويصا صبحي تادرس.');
+  const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const ARD = '٠١٢٣٤٥٦٧٨٩';
+  const arNum = (n) => String(n).replace(/[0-9]/g, (d) => ARD[+d]);
+  let publishedLabel = null;
+  if (rec.publishedAt) {
+    const [y, mo, d] = rec.publishedAt.split('-').map(Number);
+    if (y && mo && d) publishedLabel = arNum(d) + ' ' + MONTHS[mo - 1] + ' ' + arNum(y);
+  }
   const metaBits = [];
   if (rec.date) metaBits.push('<span>' + esc(rec.date) + '</span>');
+  if (publishedLabel) metaBits.push('<span>نُشر على يوتيوب: ' + publishedLabel + '</span>');
+  if (rec.channel) metaBits.push('<span>القناة: ' + esc(rec.channel) + '</span>');
   if (rec.place) metaBits.push('<span>' + esc(rec.place) + (rec.placeFromTitle ? ' <em class="src-note">(من العنوان)</em>' : '') + '</span>');
   if (rec.duration) metaBits.push('<span>' + esc(rec.duration) + '</span>');
 
@@ -173,6 +183,7 @@ function recordPage(rec, all, sh) {
       <button type="button" class="play" aria-label="تشغيل التسجيل">▶ تشغيل</button>
     </div>
     <p class="rec-desc">${esc(desc)}</p>
+    ${rec.descriptionSource ? '<p class="rec-src">الوصف أعلاه بقلم الناشر على يوتيوب، ولم يُحرَّر.</p>' : ''}
     <ul class="rec-links">
       <li><a href="${esc(rec.url)}" rel="noopener">فتح التسجيل على يوتيوب ↗</a></li>
       <li><a href="/media">كل التسجيلات في الأرشيف</a></li>
