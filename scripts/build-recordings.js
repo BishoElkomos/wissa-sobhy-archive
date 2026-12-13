@@ -256,6 +256,43 @@ function appendMissingSection(all) {
   return missing.length;
 }
 
+
+// ---------- قاعة التسجيلات: كل التسجيلات مع فلتر السنة والمكان ----------
+function buildHall(all) {
+  const years = [...new Set(all.map(r => (r.publishedAt || '').slice(0, 4)).filter(Boolean))].sort();
+  const places = [...new Set(all.map(r => r.place).filter(Boolean))];
+  const chips = (list, kind, label) => list.length
+    ? '<div class="hall-filter"><span class="hall-label">' + label + '</span>' +
+      '<button class="hall-chip on" data-kind="' + kind + '" data-value="">الكل</button>' +
+      list.map(v => '<button class="hall-chip" data-kind="' + kind + '" data-value="' + esc(v) + '">' + esc(v) + '</button>').join('') + '</div>'
+    : '';
+  const cards = all.map(r => {
+    const y = (r.publishedAt || '').slice(0, 4);
+    const meta = [];
+    if (r.publishedAt) meta.push('نُشر ' + r.publishedAt);
+    if (r.duration && r.duration !== r.publishedAt && !/^\d{4}-\d{2}-\d{2}$/.test(r.duration)) meta.push(r.duration);
+    return '<a class="hall-card" href="/recordings/' + esc(r.id) + '" data-year="' + esc(y) + '" data-place="' + esc(r.place || '') + '">' +
+      '<span class="hall-title">' + esc(r.title) + '</span>' +
+      '<span class="hall-meta">' + esc(meta.join(' · ')) + (r.place ? ' · ' + esc(r.place) + (r.placeFromTitle ? ' (من العنوان)' : '') : '') + '</span>' +
+      '</a>';
+  }).join('\n');
+  const body = '<main><div class="wrap"><nav class="crumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a> <span>/</span> <span>قاعة التسجيلات</span></nav></div>' +
+    '<section class="block" id="hall"><div class="wrap">' +
+    '<p class="kicker">التسجيلات</p><h1>قاعة التسجيلات</h1>' +
+    '<p class="lede">' + esc(String(all.length)) + ' تسجيلًا، كل واحد له صفحة مستقلة بمشغله وبياناته من مصدره. الفلترة بالسنة (سنة النشر على يوتيوب) وبالمكان لما يكون معروفًا.</p>' +
+    chips(years, 'year', 'السنة') + chips(places, 'place', 'المكان') +
+    '<div class="hall-grid">' + cards + '</div>' +
+    '<p class="hall-empty" hidden>لا تسجيلات بهذه الفلاتر.</p>' +
+    '</div></section>' + SH_FOOTER + '</div>' +
+    '<script>(function(){var st={year:"",place:""};var cards=[].slice.call(document.querySelectorAll(".hall-card"));' +
+    'function apply(){var n=0;cards.forEach(function(c){var ok=(!st.year||c.dataset.year===st.year)&&(!st.place||c.dataset.place===st.place);c.hidden=!ok;if(ok)n++;});' +
+    'document.querySelector(".hall-empty").hidden=n>0;}' +
+    'document.querySelectorAll(".hall-chip").forEach(function(b){b.addEventListener("click",function(){st[b.dataset.kind]=b.dataset.value;' +
+    'document.querySelectorAll(".hall-chip").forEach(function(x){if(x.dataset.kind===b.dataset.kind)x.classList.toggle("on",x===b);});apply();});});' +
+    'apply();})();</script></body></html>';
+  return body;
+}
+
 // ---------- تنفيذ ----------
 const mediaHtml = fs.readFileSync(path.join(SITE, 'media.html'), 'utf8');
 const recs = extractFromMedia(mediaHtml);
@@ -288,6 +325,13 @@ for (const rec of items) {
   fs.writeFileSync(path.join(PAGES_DIR, rec.id + '.html'), recordPage(rec, items, sh));
   written++;
 }
+const SH_FOOTER = sh.footer;
+fs.writeFileSync(path.join(PAGES_DIR, 'index.html'), `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>${sh.head.replace(/<title>[\s\S]*?<\/title>/, '<title>قاعة التسجيلات | أرشيف القمص ويصا صبحي تادرس</title>').replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + ORIGIN + '/recordings">')}</head>
+<body>
+<div class="arch-site">
+${buildHall(items)}`);
 const linked = patchMediaLinks();
 const extra = appendMissingSection(items);
 console.log('سجل التسجيلات:', items.length, 'عنصر (جديد:', added, ') — صفحات مولّدة:', written, '— روابط مضافة في media:', linked, '— صفوف جديدة في media:', extra);
