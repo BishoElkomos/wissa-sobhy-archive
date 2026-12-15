@@ -412,13 +412,13 @@ function parsePage(file, rel) {
   const out = [];
   const isEn = rel.startsWith('en/');
   const tm = html.match(/<title>([\s\S]*?)<\/title>/);
-  const pageTitle = tm ? stripTags(tm[1]).split('|')[0].trim() : cleanUrl(rel);
   const ms = html.indexOf('<main');
   const me = html.indexOf('</main>');
   const main = ms > -1 && me > ms ? html.slice(ms, me) : '';
   const url = cleanUrl(rel);
   const alias = ALIASES[url] || '';
   const h1m = main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+  const pageTitle = h1m ? stripTags(h1m[1]) : (tm ? stripTags(tm[1]).split('|')[0].replace(/\s*—\s*The Father Wissa Archive\s*/,'').trim() : cleanUrl(rel));
   const lede = main.match(/<p class="lede"[^>]*>([\s\S]*?)<\/p>/);
   out.push({ t: pageTitle, p: url, a: '', k: 'page', x: stripTags((lede ? lede[1] : '') || (h1m ? h1m[1] : '')).slice(0, 300),
     n: norm([pageTitle, h1m ? stripTags(h1m[1]) : '', stripTags(main).slice(0, 1400), alias].join(' ')), y: '', pl: '' });
