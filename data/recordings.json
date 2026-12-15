@@ -1,7 +1,7 @@
 {
  "version": "2.0",
  "generated": "2026-12-15",
- "count": 32,
+ "count": 42,
  "items": [
   {
    "id": "yt--8BNBMay3oE",
@@ -122,7 +122,14 @@
    "channel": "Smile Sense Photography",
    "publishedAt": "2024-01-07",
    "verifiedAt": "2026-12-13",
-   "descriptionSource": "صلاة الصلح | القداس الغريغوري | القمص ويصا صبحي | عيد الميلاد المجيد لعام 2024 مطرانية ديرمواس ودلجا"
+   "descriptionSource": "صلاة الصلح | القداس الغريغوري | القمص ويصا صبحي | عيد الميلاد المجيد لعام 2024 مطرانية ديرمواس ودلجا",
+   "copies": [
+    {
+     "youtubeId": "kgkrxaiEBIA",
+     "channel": "Smile",
+     "url": "https://www.youtube.com/watch?v=kgkrxaiEBIA"
+    }
+   ]
   },
   {
    "id": "yt-eHdm9alIuZQ",
@@ -140,7 +147,14 @@
    "publishedAt": "2015-12-01",
    "channel": "Smile Sense Photography",
    "descriptionSource": "مداخلة القمص ويصا صبحي وكيل مطرانية ديرمواس يروي فيها الوضع الامني في ديرمواس قناة لوجوس 1 سبتمبر 2013",
-   "verifiedAt": "2026-12-13"
+   "verifiedAt": "2026-12-13",
+   "copies": [
+    {
+     "youtubeId": "jo-PqmCsI5o",
+     "channel": "Bishoy Elkomos",
+     "url": "https://www.youtube.com/watch?v=jo-PqmCsI5o"
+    }
+   ]
   },
   {
    "id": "yt-EjohD7Jp41I",
@@ -194,7 +208,14 @@
    "channel": "Smile Sense Photography",
    "publishedAt": "2019-07-03",
    "verifiedAt": "2026-12-13",
-   "descriptionSource": "قسمة عيد الصعود- القمص ويصا صبحي وكيل مطرانية ديرمواس ودلجا من كنيسة الملاك البحري بحدائق القبة"
+   "descriptionSource": "قسمة عيد الصعود- القمص ويصا صبحي وكيل مطرانية ديرمواس ودلجا من كنيسة الملاك البحري بحدائق القبة",
+   "copies": [
+    {
+     "youtubeId": "2V8WnVJTYwY",
+     "channel": "Smile",
+     "url": "https://www.youtube.com/watch?v=2V8WnVJTYwY"
+    }
+   ]
   },
   {
    "id": "yt-I-Rcp19RrTc",
@@ -563,7 +584,236 @@
    "channel": null,
    "publishedAt": null,
    "verifiedAt": "2026-12-13",
-   "descriptionSource": "قسمة للأبن تقال في الصوم الكبير | القمص ويصا صبحي | وكيل مطرانية ديرمواس | أنت هو الله الرحوم قسمة الصوم الكبير لجناب الأب الورع القمص ويصا صبحي وكيل مطرانية ديرمواس و دلجا بالأشتراك مع الدياكون زكريا حكيم 16 / 4 / 2021 قسمة للأبن تقال في الصوم الكبير أنت هو الله الرحوم مخلص كل أحد الذي تجسد لأجل خلاصنا الذي أضاء لنا نحن الخطاة، الذي صام عنا أربعين يومًا وأربعين ليلة بسر لا ينطق به، الذي أنقذنا من"
+   "descriptionSource": "قسمة للأبن تقال في الصوم الكبير | القمص ويصا صبحي | وكيل مطرانية ديرمواس | أنت هو الله الرحوم قسمة الصوم الكبير لجناب الأب الورع القمص ويصا صبحي وكيل مطرانية ديرمواس و دلجا بالأشتراك مع الدياكون زكريا حكيم 16 / 4 / 2021 قسمة للأبن تقال في الصوم الكبير أنت هو الله الرحوم مخلص كل أحد الذي تجسد لأجل خلاصنا الذي أضاء لنا نحن الخطاة، الذي صام عنا أربعين يومًا وأربعين ليلة بسر لا ينطق به، الذي أنقذنا من",
+   "copies": [
+    {
+     "youtubeId": "K6LVy1k1Mus",
+     "channel": "Smile",
+     "url": "https://www.youtube.com/watch?v=K6LVy1k1Mus"
+    }
+   ]
+  },
+  {
+   "id": "yt-gkPEmo2iDr4",
+   "youtubeId": "gkPEmo2iDr4",
+   "title": "قسمة ‹ يا حمل الله › | يوليو ٢٠٢١م | القمص ويصا صبحي",
+   "group": "صلوات القسمة",
+   "duration": null,
+   "description": null,
+   "thumbnail": "/photos/yt-gkPEmo2iDr4.jpg",
+   "url": "https://www.youtube.com/watch?v=gkPEmo2iDr4",
+   "date": null,
+   "place": null,
+   "placeFromTitle": false,
+   "sourceId": null,
+   "channel": "Smile Sense Photography",
+   "publishedAt": "2021-07-23",
+   "verifiedAt": "2026-12-15",
+   "addedAt": "2026-12-15"
+  },
+  {
+   "id": "yt-WLF1Xzkc-VQ",
+   "youtubeId": "WLF1Xzkc-VQ",
+   "title": "قسمة صوم الميلاد | القمص ويصا صبحي | ايها السيد الرب الهنا الخالق | 7 ديسمبر",
+   "group": "صلوات القسمة",
+   "duration": "٤ د ٥٨ ث",
+   "description": null,
+   "thumbnail": "/photos/yt-WLF1Xzkc-VQ.jpg",
+   "url": "https://www.youtube.com/watch?v=WLF1Xzkc-VQ",
+   "date": null,
+   "place": null,
+   "placeFromTitle": false,
+   "sourceId": null,
+   "channel": "Smile Sense Photography",
+   "publishedAt": "2022-12-09",
+   "verifiedAt": "2026-12-15",
+   "addedAt": "2026-12-15",
+   "copies": [
+    {
+     "youtubeId": "Vgo0Z0iCj08",
+     "channel": "Smile",
+     "url": "https://www.youtube.com/watch?v=Vgo0Z0iCj08"
+    }
+   ]
+  },
+  {
+   "id": "yt-RewyBd6OHU0",
+   "youtubeId": "RewyBd6OHU0",
+   "title": "قسمة صوم الميلاد | القمص ويصا صبحي | ايها السيد الرب الهنا الخالق",
+   "group": "صلوات القسمة",
+   "duration": "٥ د ٤٠ ث",
+   "description": null,
+   "thumbnail": "/photos/yt-RewyBd6OHU0.jpg",
+   "url": "https://www.youtube.com/watch?v=RewyBd6OHU0",
+   "date": null,
+   "place": null,
+   "placeFromTitle": false,
+   "sourceId": null,
+   "channel": "Smile Sense Photography",
+   "publishedAt": "2022-01-06",
+   "verifiedAt": "2026-12-15",
+   "addedAt": "2026-12-15",
+   "copies": [
+    {
+     "youtubeId": "P0CviXJpXfU",
+     "channel": "Smile",
+     "url": "https://www.youtube.com/watch?v=P0CviXJpXfU"
+    }
+   ]
+  },
+  {
+   "id": "yt-pRvgDg67ws8",
+   "youtubeId": "pRvgDg67ws8",
+   "title": "قسمة عيد عرس قانا الجليل | القمص ويصا صبحي | وكيل مطرانية ديرمواس | الخميس ٢١ يناير",
+   "group": "صلوات القسمة",
+   "duration": "٢ د ٥١ ث",
+   "description": null,
+   "thumbnail": "/photos/yt-pRvgDg67ws8.jpg",
+   "url": "https://www.youtube.com/watch?v=pRvgDg67ws8",
+   "date": null,
+   "place": null,
+   "placeFromTitle": false,
+   "sourceId": null,
+   "channel": "Smile Sense Photography",
+   "publishedAt": "2021-01-20",
+   "verifiedAt": "2026-12-15",
+   "addedAt": "2026-12-15",
+   "copies": [
+    {
+     "youtubeId": "R84fhs99hFg",
+     "channel": "Smile",
+     "url": "https://www.youtube.com/watch?v=R84fhs99hFg"
+    }
+   ]
+  },
+  {
+   "id": "yt-p_tISJ9d1qY",
+   "youtubeId": "p_tISJ9d1qY",
+   "title": "قسمة أيها السيد الرب | القمص ويصا صبحي | وكيل مطرانية ديرمواس | الخميس 25 فبراير",
+   "group": "صلوات القسمة",
+   "duration": "٣ د ٢١ ث",
+   "description": null,
+   "thumbnail": "/photos/yt-p_tISJ9d1qY.jpg",
+   "url": "https://www.youtube.com/watch?v=p_tISJ9d1qY",
+   "date": null,
+   "place": null,
+   "placeFromTitle": false,
+   "sourceId": null,
+   "channel": "Smile Sense Photography",
+   "publishedAt": "2021-02-27",
+   "verifiedAt": "2026-12-15",
+   "addedAt": "2026-12-15"
+  },
+  {
+   "id": "yt-LyZ2MAEFYns",
+   "youtubeId": "LyZ2MAEFYns",
+   "title": "قسمة عيد الغطاس | القمص ويصا صبحي | وكيل مطرانية ديرمواس | الاربعاء 20 يناير",
+   "group": "صلوات القسمة",
+   "duration": "٣ د ٤٧ ث",
+   "description": null,
+   "thumbnail": "/photos/yt-LyZ2MAEFYns.jpg",
+   "url": "https://www.youtube.com/watch?v=LyZ2MAEFYns",
+   "date": null,
+   "place": null,
+   "placeFromTitle": false,
+   "sourceId": null,
+   "channel": "Smile Sense Photography",
+   "publishedAt": "2021-01-22",
+   "verifiedAt": "2026-12-15",
+   "addedAt": "2026-12-15",
+   "copies": [
+    {
+     "youtubeId": "PholE7SQTTI",
+     "channel": "Smile",
+     "url": "https://www.youtube.com/watch?v=PholE7SQTTI"
+    }
+   ]
+  },
+  {
+   "id": "yt-phsIgSpe4g4",
+   "youtubeId": "phsIgSpe4g4",
+   "title": "قسمة للآب تقال في الصوم الكبير | القمص ويصا صبحي | وكيل مطرانية ديرمواس",
+   "group": "صلوات القسمة",
+   "duration": "٧ د ٤٠ ث",
+   "description": null,
+   "thumbnail": "/photos/yt-phsIgSpe4g4.jpg",
+   "url": "https://www.youtube.com/watch?v=phsIgSpe4g4",
+   "date": null,
+   "place": null,
+   "placeFromTitle": false,
+   "sourceId": null,
+   "channel": "Smile Sense Photography",
+   "publishedAt": "2021-04-04",
+   "verifiedAt": "2026-12-15",
+   "addedAt": "2026-12-15"
+  },
+  {
+   "id": "yt-W5EDwa8IIc8",
+   "youtubeId": "W5EDwa8IIc8",
+   "title": "قصة سوسنة العفيفة | سبت الفرح | القمص ويصا صبحي | وكيل مطرانية ديرمواس 2018",
+   "group": "سبت لعازر والقيامة",
+   "duration": "١٣ د ٤٥ ث",
+   "description": null,
+   "thumbnail": "/photos/yt-W5EDwa8IIc8.jpg",
+   "url": "https://www.youtube.com/watch?v=W5EDwa8IIc8",
+   "date": null,
+   "place": null,
+   "placeFromTitle": false,
+   "sourceId": null,
+   "channel": "Smile Sense Photography",
+   "publishedAt": "2019-06-16",
+   "verifiedAt": "2026-12-15",
+   "addedAt": "2026-12-15",
+   "copies": [
+    {
+     "youtubeId": "vTRNe6t6u_g",
+     "channel": "Bishoy Elkomos",
+     "url": "https://www.youtube.com/watch?v=vTRNe6t6u_g"
+    }
+   ]
+  },
+  {
+   "id": "yt-gV03k8ARh44",
+   "youtubeId": "gV03k8ARh44",
+   "title": "طلبة القداس الغريغوري | القمص ويصا صبحي | وكيل مطرانية ديرمواس",
+   "group": "صلوات القسمة",
+   "duration": "١ د ٣١ ث",
+   "description": null,
+   "thumbnail": "/photos/yt-gV03k8ARh44.jpg",
+   "url": "https://www.youtube.com/watch?v=gV03k8ARh44",
+   "date": null,
+   "place": null,
+   "placeFromTitle": false,
+   "sourceId": null,
+   "channel": "Smile Sense Photography",
+   "publishedAt": "2017-03-25",
+   "verifiedAt": "2026-12-15",
+   "addedAt": "2026-12-15"
+  },
+  {
+   "id": "yt-dl974xNjzfM",
+   "youtubeId": "dl974xNjzfM",
+   "title": "طلبة البصخة الصباحية | القمص ويصا صبحي | اسبوع الالام | مطرانية ديرمواس ودلجا",
+   "group": "أسبوع الآلام",
+   "duration": "٧ د ٣٥ ث",
+   "description": null,
+   "thumbnail": "/photos/yt-dl974xNjzfM.jpg",
+   "url": "https://www.youtube.com/watch?v=dl974xNjzfM",
+   "date": null,
+   "place": null,
+   "placeFromTitle": false,
+   "sourceId": null,
+   "channel": "Smile Sense Photography",
+   "publishedAt": "2021-05-13",
+   "verifiedAt": "2026-12-15",
+   "addedAt": "2026-12-15",
+   "copies": [
+    {
+     "youtubeId": "bbAp0KTaJuQ",
+     "channel": "Bishoy Elkomos",
+     "url": "https://www.youtube.com/watch?v=bbAp0KTaJuQ"
+    }
+   ]
   }
  ]
 }

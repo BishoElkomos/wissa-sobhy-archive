@@ -228,6 +228,7 @@ function recPage(rec, all, sh) {
     '<button type="button" class="play" aria-label="تشغيل التسجيل">▶ تشغيل</button></div>' +
     '<p class="rec-desc">' + esc(desc) + '</p>' +
     (rec.descriptionSource ? '<p class="rec-src">الوصف أعلاه بقلم الناشر على يوتيوب، ولم يُحرَّر.</p>' : '') +
+    ((rec.copies && rec.copies.length) ? '<h2>نسخ أخرى من نفس التسجيل</h2><ul class="rec-related">' + rec.copies.map(function (c) { return '<li><a href="' + esc(c.url) + '" rel="noopener">نسخة على قناة ' + esc(c.channel) + ' ↗</a></li>'; }).join('') + '</ul>' : '') +
     '<ul class="rec-links"><li><a href="' + esc(rec.url) + '" rel="noopener">فتح التسجيل على يوتيوب ↗</a></li>' +
     '<li><a href="/recordings">قاعة التسجيلات</a></li><li><a href="/media">الصور والتسجيلات</a></li></ul>' +
     '<h2>مرتبط في الأرشيف</h2><ul class="rec-related">' + links.join('') + '</ul>' +
