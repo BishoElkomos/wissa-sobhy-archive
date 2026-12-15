@@ -1,0 +1,150 @@
+{
+ "version": "1.0",
+ "generated": "2026-12-15",
+ "method": "مراجعة قنوات القمص ويصا على يوتيوب (Smile Sense Photography، Smile @Smile_Sense، Bishoy Elkomos) في ١٥ ديسمبر ٢٠٢٦: كل عنوان قُرئ من صفحة الفيديو نفسها؛ التاريخ من صفحة الفيديو. لم يُشاهد أي فيديو، ولا يُنشر شيء قبل موافقة بيشوي.",
+ "note": "هذه قائمة مرشحين فقط. لا تدخل الموقع حتى تُنقل إلى data/recordings.json بموافقته.",
+ "newRecords": [
+  {
+   "youtubeId": "gkPEmo2iDr4",
+   "title": "قسمة ‹ يا حمل الله › | يوليو ٢٠٢١م | القمص ويصا صبحي",
+   "group": "صلوات القسمة",
+   "eventYear": 2021,
+   "publishedAt": "2021-07-23",
+   "channel": "Smile Sense Photography",
+   "status": "مرشح — عنوان وتاريخ فقط"
+  },
+  {
+   "youtubeId": "WLF1Xzkc-VQ",
+   "title": "قسمة صوم الميلاد | القمص ويصا صبحي | ايها السيد الرب الهنا الخالق | 7 ديسمبر",
+   "group": "صلوات القسمة",
+   "eventYear": 2022,
+   "publishedAt": "2022-12-09",
+   "channel": "Smile Sense Photography",
+   "status": "مرشح — عنوان وتاريخ فقط"
+  },
+  {
+   "youtubeId": "RewyBd6OHU0",
+   "title": "قسمة صوم الميلاد | القمص ويصا صبحي | ايها السيد الرب الهنا الخالق",
+   "group": "صلوات القسمة",
+   "eventYear": 2022,
+   "publishedAt": "2022-01-06",
+   "channel": "Smile Sense Photography",
+   "status": "مرشح — عنوان وتاريخ فقط"
+  },
+  {
+   "youtubeId": "pRvgDg67ws8",
+   "title": "قسمة عيد عرس قانا الجليل | القمص ويصا صبحي | وكيل مطرانية ديرمواس | الخميس ٢١ يناير",
+   "group": "صلوات القسمة",
+   "eventYear": 2021,
+   "publishedAt": "2021-01-20",
+   "channel": "Smile Sense Photography",
+   "status": "مرشح — عنوان وتاريخ فقط"
+  },
+  {
+   "youtubeId": "p_tISJ9d1qY",
+   "title": "قسمة أيها السيد الرب | القمص ويصا صبحي | وكيل مطرانية ديرمواس | الخميس 25 فبراير",
+   "group": "صلوات القسمة",
+   "eventYear": 2021,
+   "publishedAt": "2021-02-27",
+   "channel": "Smile Sense Photography",
+   "status": "مرشح — عنوان وتاريخ فقط"
+  },
+  {
+   "youtubeId": "LyZ2MAEFYns",
+   "title": "قسمة عيد الغطاس | القمص ويصا صبحي | وكيل مطرانية ديرمواس | الاربعاء 20 يناير",
+   "group": "صلوات القسمة",
+   "eventYear": 2021,
+   "publishedAt": "2021-01-22",
+   "channel": "Smile Sense Photography",
+   "status": "مرشح — عنوان وتاريخ فقط"
+  },
+  {
+   "youtubeId": "phsIgSpe4g4",
+   "title": "قسمة للآب تقال في الصوم الكبير | القمص ويصا صبحي | وكيل مطرانية ديرمواس",
+   "group": "صلوات القسمة",
+   "eventYear": 2021,
+   "publishedAt": "2021-04-04",
+   "channel": "Smile Sense Photography",
+   "status": "مرشح — عنوان وتاريخ فقط"
+  },
+  {
+   "youtubeId": "W5EDwa8IIc8",
+   "title": "قصة سوسنة العفيفة | سبت الفرح | القمص ويصا صبحي | وكيل مطرانية ديرمواس 2018",
+   "group": "سبت لعازر والقيامة",
+   "eventYear": 2018,
+   "publishedAt": "2019-06-16",
+   "channel": "Smile Sense Photography",
+   "status": "مرشح — عنوان وتاريخ فقط"
+  },
+  {
+   "youtubeId": "gV03k8ARh44",
+   "title": "طلبة القداس الغريغوري | القمص ويصا صبحي | وكيل مطرانية ديرمواس",
+   "group": "صلوات القسمة",
+   "eventYear": null,
+   "publishedAt": "2017-03-25",
+   "channel": "Smile Sense Photography",
+   "status": "مرشح — عنوان وتاريخ فقط"
+  },
+  {
+   "youtubeId": "dl974xNjzfM",
+   "title": "طلبة البصخة الصباحية | القمص ويصا صبحي | اسبوع الالام | مطرانية ديرمواس ودلجا",
+   "group": "أسبوع الآلام",
+   "eventYear": null,
+   "publishedAt": "2021-05-13",
+   "channel": "Smile Sense Photography",
+   "status": "مرشح — عنوان وتاريخ فقط"
+  }
+ ],
+ "copiesOfExisting": [
+  {
+   "youtubeId": "Vgo0Z0iCj08",
+   "canonical": "yt-WLF1Xzkc-VQ",
+   "channel": "Smile"
+  },
+  {
+   "youtubeId": "P0CviXJpXfU",
+   "canonical": "yt-RewyBd6OHU0",
+   "channel": "Smile"
+  },
+  {
+   "youtubeId": "K6LVy1k1Mus",
+   "canonical": "yt-Vw0-kWidT7w",
+   "channel": "Smile"
+  },
+  {
+   "youtubeId": "PholE7SQTTI",
+   "canonical": "yt-LyZ2MAEFYns",
+   "channel": "Smile"
+  },
+  {
+   "youtubeId": "R84fhs99hFg",
+   "canonical": "yt-pRvgDg67ws8",
+   "channel": "Smile"
+  },
+  {
+   "youtubeId": "2V8WnVJTYwY",
+   "canonical": "yt-hr1LDPdFmnU",
+   "channel": "Smile"
+  },
+  {
+   "youtubeId": "kgkrxaiEBIA",
+   "canonical": "yt-DSw8J78Wk5U",
+   "channel": "Smile"
+  },
+  {
+   "youtubeId": "jo-PqmCsI5o",
+   "canonical": "yt-eHdm9alIuZQ",
+   "channel": "Bishoy Elkomos"
+  },
+  {
+   "youtubeId": "vTRNe6t6u_g",
+   "canonical": "yt-W5EDwa8IIc8",
+   "channel": "Bishoy Elkomos"
+  },
+  {
+   "youtubeId": "bbAp0KTaJuQ",
+   "canonical": "yt-dl974xNjzfM",
+   "channel": "Bishoy Elkomos"
+  }
+ ]
+}
