@@ -166,6 +166,7 @@ function shell() {
     footer: html.slice(mainEnd + 7, html.indexOf('</body>'))
   };
 }
+const plural = (n) => (n === 1 ? 'تسجيل واحد' : n === 2 ? 'تسجيلين' : (n >= 3 && n <= 10 ? 'تسجيلات' : 'تسجيلًا'));
 const clip = (s, n) => { const t = String(s || ''); if (t.length <= n) return t; const c = t.slice(0, n); const k = c.lastIndexOf(' '); return (k > n * 0.6 ? c.slice(0, k) : c) + '…'; };
 
 function headFor(sh, o) {
@@ -372,7 +373,7 @@ function periodsHub(recs, sh) {
   const rows = PERIODS.map((p) => {
     const n = recs.filter((r) => r.periodSlug === p.slug).length;
     return '<div class="tl"><span class="tl-date">' + esc(p.name.split(':')[0]) + '</span><div><p class="tl-title"><a href="/periods/' + p.slug + '">' + esc(p.name.split(':').slice(1).join(':').trim()) + '</a></p>' +
-      '<p class="tl-note">' + (n ? arNum(n) + ' تسجيلًا في هذه الفترة' : 'لا تسجيلات بعد') + '</p></div></div>';
+      '<p class="tl-note">' + (n ? arNum(n) + ' ' + plural(n) + ' في هذه الفترة' : 'لا تسجيلات بعد') + '</p></div></div>';
   }).join('');
   const main = crumbs([['الرئيسية', '/'], ['الفترات', null]]) +
     '<section class="block"><div class="wrap"><p class="kicker">خرائط الأرشيف</p><h1>الفترات</h1>' +
