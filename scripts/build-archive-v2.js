@@ -218,7 +218,7 @@ function recPage(rec, all, sh) {
   const related = all.filter((r) => r.group === rec.group && r.id !== rec.id).slice(0, 5);
   const thumbOk = rec.thumbnail && fs.existsSync(path.join(SITE, rec.thumbnail.replace(/^\//, '')));
 
-  const main = crumbs([['الرئيسية', '/'], ['الصور والتسجيلات', '/media'], ['قاعة التسجيلات', '/recordings'], [rec.title, null]]) +
+  const main = crumbs([['الرئيسية', '/'], ['الصور والتسجيلات', '/media'], ['قاعة التسجيلات', '/recordings/'], [rec.title, null]]) +
     '<section class="block" id="rec"><div class="wrap">' +
     '<p class="kicker"><a href="/recordings?group=' + encodeURIComponent(rec.group) + '">' + esc(rec.group) + '</a></p>' +
     '<h1>' + esc(rec.title) + '</h1>' +
@@ -230,7 +230,7 @@ function recPage(rec, all, sh) {
     (rec.descriptionSource ? '<p class="rec-src">الوصف أعلاه بقلم الناشر على يوتيوب، ولم يُحرَّر.</p>' : '') +
     ((rec.copies && rec.copies.length) ? '<h2>نسخ أخرى من نفس التسجيل</h2><ul class="rec-related">' + rec.copies.map(function (c) { return '<li><a href="' + esc(c.url) + '" rel="noopener">نسخة على قناة ' + esc(c.channel) + ' ↗</a></li>'; }).join('') + '</ul>' : '') +
     '<ul class="rec-links"><li><a href="' + esc(rec.url) + '" rel="noopener">فتح التسجيل على يوتيوب ↗</a></li>' +
-    '<li><a href="/recordings">قاعة التسجيلات</a></li><li><a href="/media">الصور والتسجيلات</a></li></ul>' +
+    '<li><a href="/recordings/">قاعة التسجيلات</a></li><li><a href="/media">الصور والتسجيلات</a></li></ul>' +
     '<h2>مرتبط في الأرشيف</h2><ul class="rec-related">' + links.join('') + '</ul>' +
     (related.length ? '<h2>تسجيلات أخرى من «' + esc(rec.group) + '»</h2><ul class="rec-related">' + related.map((r) => '<li><a href="/recordings/' + r.id + '">' + esc(r.title) + '</a></li>').join('') + '</ul>' : '') +
     '</div></section>';
@@ -240,7 +240,7 @@ function recPage(rec, all, sh) {
     url, embedUrl: 'https://www.youtube-nocookie.com/embed/' + rec.youtubeId, contentUrl: rec.url,
     thumbnailUrl: rec.thumbnail ? ORIGIN + rec.thumbnail : undefined,
     uploadDate: rec.publishedAt || undefined,
-    isPartOf: { '@type': 'CollectionPage', '@id': ORIGIN + '/recordings#collection' },
+    isPartOf: { '@type': 'CollectionPage', '@id': ORIGIN + '/recordings/#collection' },
     about: { '@id': ORIGIN + '/wissa#person' }
   }, {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -278,8 +278,8 @@ function hall(recs, sh) {
     row('kindv', 'النوع', kinds.map((k) => chip('kindv', k[0], k[1], false))) +
     '<div class="hall-grid">' + cards + '</div><p class="hall-empty" hidden>لا تسجيلات بهذه الفلاتر.</p>' +
     '<h2>خرائط الأرشيف</h2><ul class="rec-related"><li><a href="/people">الأشخاص</a> — من يظهر في الأرشيف ومن له صفحة فيه</li>' +
-    '<li><a href="/places">الأماكن</a> — طنطا وديرمواس ودلجا ودير المحرق</li>' +
-    '<li><a href="/periods">الفترات</a> — ست فترات من ١٩٥٦ إلى اليوم</li></ul>' +
+    '<li><a href="/places/">الأماكن</a> — طنطا وديرمواس ودلجا ودير المحرق</li>' +
+    '<li><a href="/periods/">الفترات</a> — ست فترات من ١٩٥٦ إلى اليوم</li></ul>' +
     '</div></section>';
 
   const js = '<script>(function(){var st={year:"",place:"",person:"",kindv:""};' +
@@ -294,12 +294,12 @@ function hall(recs, sh) {
     'cards.forEach(function(c){c.hidden=c.dataset.group!==g;});var e=document.querySelector(".hall-empty");if(e)e.hidden=true;}' +
     'else{apply();}})();</script>';
 
-  const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': ORIGIN + '/recordings#collection',
-    name: 'قاعة التسجيلات', url: ORIGIN + '/recordings', inLanguage: 'ar',
+  const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': ORIGIN + '/recordings/#collection',
+    name: 'قاعة التسجيلات', url: ORIGIN + '/recordings/', inLanguage: 'ar',
     about: { '@id': ORIGIN + '/wissa#person' },
     hasPart: recs.map((r) => ({ '@type': 'VideoObject', name: r.title, url: ORIGIN + '/recordings/' + r.id })) }];
   return page(sh, { title: 'قاعة التسجيلات', desc: 'كل تسجيلات القمص ويصا صبحي في الأرشيف: ' + arNum(recs.length) + ' تسجيلًا، كل واحد بصفحة ومشغل وبيانات من مصدره، مع فلترة بالسنة والمكان والشخص.',
-    url: ORIGIN + '/recordings', main: main + js, ld });
+    url: ORIGIN + '/recordings/', main: main + js, ld });
 }
 
 // ---------- صفحات الأشخاص ----------
@@ -314,7 +314,7 @@ function peopleHub(recs, sh) {
     '<section class="block"><div class="wrap"><p class="kicker">خرائط الأرشيف</p><h1>الأشخاص</h1>' +
     '<p class="lede">لكل شخص في الأرشيف صفحة تجمع ما وُثق عنه وما يرتبط به من تسجيلات وصور. هذه هي الصفحات المتاحة الآن، ومن يظهر في التسجيلات بلا صفحة مستقلة يُذكر باسمه في صفحة التسجيل.</p>' +
     '<div class="rel-grid">' + cards + '</div>' +
-    '<h2>الأماكن والفترات</h2><ul class="rec-related"><li><a href="/places">الأماكن</a></li><li><a href="/periods">الفترات</a></li><li><a href="/recordings">قاعة التسجيلات</a></li></ul>' +
+    '<h2>الأماكن والفترات</h2><ul class="rec-related"><li><a href="/places/">الأماكن</a></li><li><a href="/periods/">الفترات</a></li><li><a href="/recordings/">قاعة التسجيلات</a></li></ul>' +
     '</div></section>';
   return page(sh, { title: 'الأشخاص', desc: 'الأشخاص الذين يحفظ الأرشيف سيرتهم وما يرتبط بهم من تسجيلات: القمص ويصا صبحي، والأنبا أغابيوس، والأنبا بقطر.',
     url: ORIGIN + '/people', main });
@@ -327,7 +327,7 @@ function placePage(slug, recs, sh) {
   const list = rs.length
     ? '<div class="hall-grid">' + rs.map((r) => '<a class="hall-card" href="/recordings/' + r.id + '"><span class="hall-title">' + esc(r.title) + '</span><span class="hall-meta">' + esc([r.year ? arNum(r.year) : '', r.duration || ''].filter(Boolean).join(' · ')) + '</span></a>').join('') + '</div>'
     : '<p>لا تسجيل في الأرشيف يحمل هذا المكان في عنوانه بعد.</p>';
-  const main = crumbs([['الرئيسية', '/'], ['الأماكن', '/places'], [P.name, null]]) +
+  const main = crumbs([['الرئيسية', '/'], ['الأماكن', '/places/'], [P.name, null]]) +
     '<section class="block"><div class="wrap"><p class="kicker">مكان في الأرشيف</p><h1>' + esc(P.name) + '</h1>' +
     P.intro.map((p) => '<p>' + esc(p) + '</p>').join('') +
     '<h2>التسجيلات المرتبطة</h2>' + list +
@@ -350,7 +350,7 @@ function placesHub(recs, sh) {
     '<p class="lede">الأماكن التي تحمل جزءًا من السيرة: طنطا المولد والنشأة، وديرمواس الخدمة والوكالة، ودلجا شطر الإيبارشية الثاني، ودير المحرق حيث بدأ الكهنوت.</p>' +
     '<div class="rel-grid">' + cards + '</div></div></section>';
   return page(sh, { title: 'الأماكن', desc: 'أماكن الأرشيف: طنطا، ديرمواس، دلجا، دير المحرق — وما يرتبط بكل مكان من تسجيلات ووثائق.',
-    url: ORIGIN + '/places', main });
+    url: ORIGIN + '/places/', main });
 }
 
 // ---------- صفحات الفترات ----------
@@ -359,7 +359,7 @@ function periodPage(p, recs, sh) {
   const list = rs.length
     ? '<div class="hall-grid">' + rs.map((r) => '<a class="hall-card" href="/recordings/' + r.id + '"><span class="hall-title">' + esc(r.title) + '</span><span class="hall-meta">' + esc([r.year ? arNum(r.year) : '', r.place || '', r.duration || ''].filter(Boolean).join(' · ')) + '</span></a>').join('') + '</div>'
     : '<p>لا تسجيل في الأرشيف يقع في هذه الفترة بعد؛ تُضاف التسجيلات حين يُعرف تاريخها من مصدرها.</p>';
-  const main = crumbs([['الرئيسية', '/'], ['الفترات', '/periods'], [p.name, null]]) +
+  const main = crumbs([['الرئيسية', '/'], ['الفترات', '/periods/'], [p.name, null]]) +
     '<section class="block"><div class="wrap"><p class="kicker">فترة من السيرة</p><h1>' + esc(p.name) + '</h1>' +
     '<ul class="src-list">' + p.facts.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>' +
     '<h2>التسجيلات في هذه الفترة</h2>' + list +
@@ -381,7 +381,7 @@ function periodsHub(recs, sh) {
     '<p class="lede">ست فترات تقرأ بها السيرة والتسجيلات معًا: من الميلاد في طنطا ١٩٥٦ إلى خدمة اليوم. كل تسجيل يُنسب إلى فترته من سنة المناسبة في عنوانه.</p>' +
     '<div class="timeline">' + rows + '</div></div></section>';
   return page(sh, { title: 'الفترات', desc: 'فترات سيرة القمص ويصا صبحي الست، وما يرتبط بكل فترة من تسجيلات وصور ووثائق.',
-    url: ORIGIN + '/periods', main });
+    url: ORIGIN + '/periods/', main });
 }
 
 // ---------- فهرس البحث ----------
@@ -405,7 +405,8 @@ function norm(s) {
 }
 function cleanUrl(file) {
   let u = '/' + file.replace(/\\/g, '/');
-  if (u.endsWith('/index.html')) u = u.slice(0, -10);
+  if (u === '/index.html') u = '/';
+  else if (u.endsWith('/index.html')) u = u.slice(0, -11) + '/';
   else if (u.endsWith('.html')) u = u.slice(0, -5);
   return u;
 }
@@ -471,6 +472,9 @@ function buildSearch(recs) {
   for (const f of arFiles) idx.push(...parsePage(f, f));
   const enFiles = fs.readdirSync(path.join(SITE, 'en')).filter((f) => f.endsWith('.html'));
   for (const f of enFiles) idx.push(...parsePage(f, 'en/' + f));
+  for (const sub of ['recordings/index.html', 'places/index.html', 'periods/index.html']) {
+    if (fs.existsSync(path.join(SITE, sub))) idx.push(...parsePage(sub, sub));
+  }
   idx.push(...parsePhotos());
   idx.push(...parseDocs());
   for (const r of recs) {
@@ -514,13 +518,13 @@ function patchFooters() {
       return a + b + '<a href="/people">كل الأشخاص</a>' + c;
     });
     html = html.replace(/(<h4>الغرف<\/h4>)([\s\S]*?)(<\/div>)/, (m, a, b, c) => {
-      if (b.indexOf('href="/recordings"') > -1) return m;
-      return a + b + '<a href="/recordings">قاعة التسجيلات</a>' + c;
+      if (b.indexOf('href="/recordings/"') > -1) return m;
+      return a + b + '<a href="/recordings/">قاعة التسجيلات</a>' + c;
     });
     html = html.replace(/(<h4>المراجع<\/h4>)([\s\S]*?)(<\/div>)/, (m, a, b, c) => {
       let extra = '';
-      if (b.indexOf('href="/places"') === -1) extra += '<a href="/places">الأماكن</a>';
-      if (b.indexOf('href="/periods"') === -1) extra += '<a href="/periods">الفترات</a>';
+      if (b.indexOf('href="/places/"') === -1) extra += '<a href="/places/">الأماكن</a>';
+      if (b.indexOf('href="/periods/"') === -1) extra += '<a href="/periods/">الفترات</a>';
       return a + b + extra + c;
     });
     if (html !== before) { fs.writeFileSync(file, html); n++; }
