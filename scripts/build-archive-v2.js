@@ -307,7 +307,7 @@ function peopleHub(recs, sh) {
     const P = PEOPLE[k];
     const n = recs.filter((r) => r.people.indexOf(k) > -1).length;
     return '<article class="rel-card"><h3>' + (P.url ? '<a href="' + P.url + '">' + esc(P.name) + '</a>' : esc(P.name)) + '</h3>' +
-      '<p>' + esc(P.role) + '</p><p class="src-note">' + (n ? 'يظهر في ' + arNum(n) + ' تسجيلًا في الأرشيف' : 'لا تسجيل باسمه في الأرشيف بعد') + '</p></article>';
+      '<p>' + esc(P.role) + '</p><p class="src-note">' + (n ? 'يظهر في ' + arNum(n) + ' ' + plural(n) + ' في الأرشيف' : 'لا تسجيل باسمه في الأرشيف بعد') + '</p></article>';
   }).join('');
   const main = crumbs([['الرئيسية', '/'], ['الأشخاص', null]]) +
     '<section class="block"><div class="wrap"><p class="kicker">خرائط الأرشيف</p><h1>الأشخاص</h1>' +
@@ -342,7 +342,7 @@ function placesHub(recs, sh) {
     const P = PLACES[k];
     const n = recs.filter((r) => r.placeSlug === k).length;
     return '<article class="rel-card"><h3><a href="/places/' + k + '">' + esc(P.name) + '</a></h3><p>' + esc(P.intro[0].slice(0, 150)) + '…</p>' +
-      '<p class="src-note">' + (n ? arNum(n) + ' تسجيلًا مرتبطًا بهذا المكان' : 'لا تسجيل مرتبط بعد') + '</p></article>';
+      '<p class="src-note">' + (n ? arNum(n) + ' ' + plural(n) + ' مرتبطة بهذا المكان' : 'لا تسجيل مرتبط بعد') + '</p></article>';
   }).join('');
   const main = crumbs([['الرئيسية', '/'], ['الأماكن', null]]) +
     '<section class="block"><div class="wrap"><p class="kicker">خرائط الأرشيف</p><h1>الأماكن</h1>' +
