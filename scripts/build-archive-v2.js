@@ -166,6 +166,7 @@ function shell() {
     footer: html.slice(mainEnd + 7, html.indexOf('</body>'))
   };
 }
+const plural = (n) => (n === 1 ? 'تسجيل واحد' : n === 2 ? 'تسجيلين' : (n >= 3 && n <= 10 ? 'تسجيلات' : 'تسجيلًا'));
 const clip = (s, n) => { const t = String(s || ''); if (t.length <= n) return t; const c = t.slice(0, n); const k = c.lastIndexOf(' '); return (k > n * 0.6 ? c.slice(0, k) : c) + '…'; };
 
 function headFor(sh, o) {
@@ -227,6 +228,7 @@ function recPage(rec, all, sh) {
     '<button type="button" class="play" aria-label="تشغيل التسجيل">▶ تشغيل</button></div>' +
     '<p class="rec-desc">' + esc(desc) + '</p>' +
     (rec.descriptionSource ? '<p class="rec-src">الوصف أعلاه بقلم الناشر على يوتيوب، ولم يُحرَّر.</p>' : '') +
+    ((rec.copies && rec.copies.length) ? '<h2>نسخ أخرى من نفس التسجيل</h2><ul class="rec-related">' + rec.copies.map(function (c) { return '<li><a href="' + esc(c.url) + '" rel="noopener">نسخة على قناة ' + esc(c.channel) + ' ↗</a></li>'; }).join('') + '</ul>' : '') +
     '<ul class="rec-links"><li><a href="' + esc(rec.url) + '" rel="noopener">فتح التسجيل على يوتيوب ↗</a></li>' +
     '<li><a href="/recordings">قاعة التسجيلات</a></li><li><a href="/media">الصور والتسجيلات</a></li></ul>' +
     '<h2>مرتبط في الأرشيف</h2><ul class="rec-related">' + links.join('') + '</ul>' +
@@ -306,7 +308,7 @@ function peopleHub(recs, sh) {
     const P = PEOPLE[k];
     const n = recs.filter((r) => r.people.indexOf(k) > -1).length;
     return '<article class="rel-card"><h3>' + (P.url ? '<a href="' + P.url + '">' + esc(P.name) + '</a>' : esc(P.name)) + '</h3>' +
-      '<p>' + esc(P.role) + '</p><p class="src-note">' + (n ? 'يظهر في ' + arNum(n) + ' تسجيلًا في الأرشيف' : 'لا تسجيل باسمه في الأرشيف بعد') + '</p></article>';
+      '<p>' + esc(P.role) + '</p><p class="src-note">' + (n ? 'يظهر في ' + arNum(n) + ' ' + plural(n) + ' في الأرشيف' : 'لا تسجيل باسمه في الأرشيف بعد') + '</p></article>';
   }).join('');
   const main = crumbs([['الرئيسية', '/'], ['الأشخاص', null]]) +
     '<section class="block"><div class="wrap"><p class="kicker">خرائط الأرشيف</p><h1>الأشخاص</h1>' +
@@ -341,7 +343,7 @@ function placesHub(recs, sh) {
     const P = PLACES[k];
     const n = recs.filter((r) => r.placeSlug === k).length;
     return '<article class="rel-card"><h3><a href="/places/' + k + '">' + esc(P.name) + '</a></h3><p>' + esc(P.intro[0].slice(0, 150)) + '…</p>' +
-      '<p class="src-note">' + (n ? arNum(n) + ' تسجيلًا مرتبطًا بهذا المكان' : 'لا تسجيل مرتبط بعد') + '</p></article>';
+      '<p class="src-note">' + (n ? arNum(n) + ' ' + plural(n) + ' مرتبطة بهذا المكان' : 'لا تسجيل مرتبط بعد') + '</p></article>';
   }).join('');
   const main = crumbs([['الرئيسية', '/'], ['الأماكن', null]]) +
     '<section class="block"><div class="wrap"><p class="kicker">خرائط الأرشيف</p><h1>الأماكن</h1>' +
@@ -372,7 +374,7 @@ function periodsHub(recs, sh) {
   const rows = PERIODS.map((p) => {
     const n = recs.filter((r) => r.periodSlug === p.slug).length;
     return '<div class="tl"><span class="tl-date">' + esc(p.name.split(':')[0]) + '</span><div><p class="tl-title"><a href="/periods/' + p.slug + '">' + esc(p.name.split(':').slice(1).join(':').trim()) + '</a></p>' +
-      '<p class="tl-note">' + (n ? arNum(n) + ' تسجيلًا في هذه الفترة' : 'لا تسجيلات بعد') + '</p></div></div>';
+      '<p class="tl-note">' + (n ? arNum(n) + ' ' + plural(n) + ' في هذه الفترة' : 'لا تسجيلات بعد') + '</p></div></div>';
   }).join('');
   const main = crumbs([['الرئيسية', '/'], ['الفترات', null]]) +
     '<section class="block"><div class="wrap"><p class="kicker">خرائط الأرشيف</p><h1>الفترات</h1>' +
@@ -412,13 +414,13 @@ function parsePage(file, rel) {
   const out = [];
   const isEn = rel.startsWith('en/');
   const tm = html.match(/<title>([\s\S]*?)<\/title>/);
-  const pageTitle = tm ? stripTags(tm[1]).split('|')[0].trim() : cleanUrl(rel);
   const ms = html.indexOf('<main');
   const me = html.indexOf('</main>');
   const main = ms > -1 && me > ms ? html.slice(ms, me) : '';
   const url = cleanUrl(rel);
   const alias = ALIASES[url] || '';
   const h1m = main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+  const pageTitle = h1m ? stripTags(h1m[1]) : (tm ? stripTags(tm[1]).split('|')[0].replace(/\s*—\s*The Father Wissa Archive\s*/,'').trim() : cleanUrl(rel));
   const lede = main.match(/<p class="lede"[^>]*>([\s\S]*?)<\/p>/);
   out.push({ t: pageTitle, p: url, a: '', k: 'page', x: stripTags((lede ? lede[1] : '') || (h1m ? h1m[1] : '')).slice(0, 300),
     n: norm([pageTitle, h1m ? stripTags(h1m[1]) : '', stripTags(main).slice(0, 1400), alias].join(' ')), y: '', pl: '' });
