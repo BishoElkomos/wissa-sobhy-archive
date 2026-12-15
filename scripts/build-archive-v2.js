@@ -508,11 +508,23 @@ function buildSitemap() {
 }
 
 // ---------- تذييل الصفحات: روابط الخرائط ----------
+function dedupeFooter(html) {
+  return html.replace(/<h4>([^<]+)<\/h4>([\s\S]*?)(<\/div>)/g, (m, head, body, close) => {
+    const seen = new Set();
+    const cleaned = body.replace(/<a href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g, (a, href) => {
+      if (seen.has(href)) return '';
+      seen.add(href);
+      return a;
+    });
+    return '<h4>' + head + '</h4>' + cleaned + close;
+  });
+}
 function patchFooters() {
   let n = 0;
   const patch = (file) => {
     let html = fs.readFileSync(file, 'utf8');
     const before = html;
+    html = dedupeFooter(html);
     html = html.replace(/(<h4>الأشخاص<\/h4>)([\s\S]*?)(<\/div>)/, (m, a, b, c) => {
       if (b.indexOf('href="/people"') > -1) return m;
       return a + b + '<a href="/people">كل الأشخاص</a>' + c;
