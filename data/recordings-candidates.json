@@ -2,7 +2,7 @@
  "version": "1.0",
  "generated": "2026-12-15",
  "method": "مراجعة قنوات القمص ويصا على يوتيوب (Smile Sense Photography، Smile @Smile_Sense، Bishoy Elkomos) في ١٥ ديسمبر ٢٠٢٦: كل عنوان قُرئ من صفحة الفيديو نفسها؛ التاريخ من صفحة الفيديو. لم يُشاهد أي فيديو، ولا يُنشر شيء قبل موافقة بيشوي.",
- "note": "هذه قائمة مرشحين فقط. لا تدخل الموقع حتى تُنقل إلى data/recordings.json بموافقته.",
+ "note": "هذه القائمة أُنجزت في ٢٠٢٦-١٢-١٥: العشرة الجديدة دخلت data/recordings.json، والعشر نسخ سُجلت كـ«نسخة أخرى» في صفحة التسجيل الأصلي. المواد التي لم تدخل في data/recordings-held.json بأسبابها.",
  "newRecords": [
   {
    "youtubeId": "gkPEmo2iDr4",
@@ -11,7 +11,7 @@
    "eventYear": 2021,
    "publishedAt": "2021-07-23",
    "channel": "Smile Sense Photography",
-   "status": "مرشح — عنوان وتاريخ فقط"
+   "status": "أُضيف إلى الأرشيف ٢٠٢٦-١٢-١٥ (عنوان وتاريخ من صفحة الفيديو)"
   },
   {
    "youtubeId": "WLF1Xzkc-VQ",
@@ -20,7 +20,7 @@
    "eventYear": 2022,
    "publishedAt": "2022-12-09",
    "channel": "Smile Sense Photography",
-   "status": "مرشح — عنوان وتاريخ فقط"
+   "status": "أُضيف إلى الأرشيف ٢٠٢٦-١٢-١٥ (عنوان وتاريخ من صفحة الفيديو)"
   },
   {
    "youtubeId": "RewyBd6OHU0",
@@ -29,7 +29,7 @@
    "eventYear": 2022,
    "publishedAt": "2022-01-06",
    "channel": "Smile Sense Photography",
-   "status": "مرشح — عنوان وتاريخ فقط"
+   "status": "أُضيف إلى الأرشيف ٢٠٢٦-١٢-١٥ (عنوان وتاريخ من صفحة الفيديو)"
   },
   {
    "youtubeId": "pRvgDg67ws8",
@@ -38,7 +38,7 @@
    "eventYear": 2021,
    "publishedAt": "2021-01-20",
    "channel": "Smile Sense Photography",
-   "status": "مرشح — عنوان وتاريخ فقط"
+   "status": "أُضيف إلى الأرشيف ٢٠٢٦-١٢-١٥ (عنوان وتاريخ من صفحة الفيديو)"
   },
   {
    "youtubeId": "p_tISJ9d1qY",
@@ -47,7 +47,7 @@
    "eventYear": 2021,
    "publishedAt": "2021-02-27",
    "channel": "Smile Sense Photography",
-   "status": "مرشح — عنوان وتاريخ فقط"
+   "status": "أُضيف إلى الأرشيف ٢٠٢٦-١٢-١٥ (عنوان وتاريخ من صفحة الفيديو)"
   },
   {
    "youtubeId": "LyZ2MAEFYns",
@@ -56,7 +56,7 @@
    "eventYear": 2021,
    "publishedAt": "2021-01-22",
    "channel": "Smile Sense Photography",
-   "status": "مرشح — عنوان وتاريخ فقط"
+   "status": "أُضيف إلى الأرشيف ٢٠٢٦-١٢-١٥ (عنوان وتاريخ من صفحة الفيديو)"
   },
   {
    "youtubeId": "phsIgSpe4g4",
@@ -65,7 +65,7 @@
    "eventYear": 2021,
    "publishedAt": "2021-04-04",
    "channel": "Smile Sense Photography",
-   "status": "مرشح — عنوان وتاريخ فقط"
+   "status": "أُضيف إلى الأرشيف ٢٠٢٦-١٢-١٥ (عنوان وتاريخ من صفحة الفيديو)"
   },
   {
    "youtubeId": "W5EDwa8IIc8",
@@ -74,7 +74,7 @@
    "eventYear": 2018,
    "publishedAt": "2019-06-16",
    "channel": "Smile Sense Photography",
-   "status": "مرشح — عنوان وتاريخ فقط"
+   "status": "أُضيف إلى الأرشيف ٢٠٢٦-١٢-١٥ (عنوان وتاريخ من صفحة الفيديو)"
   },
   {
    "youtubeId": "gV03k8ARh44",
@@ -83,7 +83,7 @@
    "eventYear": null,
    "publishedAt": "2017-03-25",
    "channel": "Smile Sense Photography",
-   "status": "مرشح — عنوان وتاريخ فقط"
+   "status": "أُضيف إلى الأرشيف ٢٠٢٦-١٢-١٥ (عنوان وتاريخ من صفحة الفيديو)"
   },
   {
    "youtubeId": "dl974xNjzfM",
@@ -92,7 +92,7 @@
    "eventYear": null,
    "publishedAt": "2021-05-13",
    "channel": "Smile Sense Photography",
-   "status": "مرشح — عنوان وتاريخ فقط"
+   "status": "أُضيف إلى الأرشيف ٢٠٢٦-١٢-١٥ (عنوان وتاريخ من صفحة الفيديو)"
   }
  ],
  "copiesOfExisting": [
