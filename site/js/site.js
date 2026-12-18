@@ -10,8 +10,10 @@
 
   var LABEL = { ar: { all: 'كل شيء', page: 'صفحات', photo: 'صور', rec: 'تسجيلات', doc: 'وثائق' },
                 en: { all: 'Everything', page: 'Pages', photo: 'Photos', rec: 'Recordings', doc: 'Documents' } }[lang];
-  var T = { ar: { n: 'نتيجة', empty: 'لا نتائج بهذه الكلمة. جرّب كلمة أعم أو اسمًا أو سنة.', y: 'السنة', p: 'المكان', all: 'الكل' },
-            en: { n: 'results', empty: 'No results. Try a broader word, a name or a year.', y: 'Year', p: 'Place', all: 'All' } }[lang];
+  var T = { ar: { n: 'نتيجة', empty: 'لا نتائج بهذه الكلمة. جرّب كلمة أعم أو اسمًا أو سنة.', y: 'السنة', p: 'المكان', all: 'الكل',
+                  near: 'مفيش نتيجة فيها كل الكلمات معًا — دي أقرب النتائج.' },
+            en: { n: 'results', empty: 'No results. Try a broader word, a name or a year.', y: 'Year', p: 'Place', all: 'All',
+                  near: 'No result has all the words — these are the closest.' } }[lang];
   var PLACE = { 'tanta': { ar: 'طنطا', en: 'Tanta' }, 'deir-mawas': { ar: 'ديرمواس', en: 'Deir Mawas' },
                 'dalga': { ar: 'دلجا', en: 'Dalga' }, 'muharraq': { ar: 'دير المحرق', en: 'Al-Muharraq' } };
 
@@ -21,6 +23,12 @@
       .replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
       .replace(/\s+/g, ' ').trim().toLowerCase();
   }
+
+  var note = document.createElement('p');
+  note.className = 'src-note';
+  note.id = 'search-note';
+  note.hidden = true;
+  if (list.parentNode) list.parentNode.insertBefore(note, list);
 
   var data = [], kind = 'all', year = '', place = '';
   var q = new URLSearchParams(location.search);
@@ -40,19 +48,46 @@
     return s;
   }
 
+  // درجة أخف: تكفي كلمة واحدة من كلمات البحث (تُستخدم فقط لما مفيش نتيجة كاملة)
+  function scoreAny(x, toks) {
+    var s = 0, t = norm(x.t);
+    for (var i = 0; i < toks.length; i++) {
+      if (t.indexOf(toks[i]) > -1) s += 6;
+      else if (x.n.indexOf(toks[i]) > -1) s += 1;
+    }
+    return s;
+  }
+
   function render() {
     var toks = norm(input.value).split(' ').filter(function (t) { return t.length > 1 || /^[0-9]$/.test(t); });
-    var rows = [];
-    for (var i = 0; i < data.length; i++) {
-      var x = data[i];
+    var rows = [], i, x, sc;
+    for (i = 0; i < data.length; i++) {
+      x = data[i];
       if (kind !== 'all' && x.k !== kind) continue;
       if (year && x.y !== year) continue;
       if (place && x.pl !== place) continue;
-      var sc = toks.length ? score(x, toks) : 0;
+      sc = toks.length ? score(x, toks) : 0;
       if (sc < 0) continue;
       rows.push([sc, x]);
     }
-    rows.sort(function (a, b) { return b[0] - a[0]; });
+    var near = false;
+    if (!rows.length && toks.length > 1) {
+      for (i = 0; i < data.length; i++) {
+        x = data[i];
+        if (kind !== 'all' && x.k !== kind) continue;
+        if (year && x.y !== year) continue;
+        if (place && x.pl !== place) continue;
+        sc = scoreAny(x, toks);
+        if (sc > 0) rows.push([sc, x]);
+      }
+      near = rows.length > 0;
+    }
+    if (note) { note.textContent = near ? T.near : ''; note.hidden = !near; }
+    rows.sort(function (a, b) {
+      if (b[0] !== a[0]) return b[0] - a[0];
+      var ya = parseInt(a[1].y, 10) || 0, yb = parseInt(b[1].y, 10) || 0;
+      return yb - ya;
+    });
     var out = rows.slice(0, 80);
     count.textContent = out.length + ' ' + T.n;
     if (!out.length) { list.innerHTML = '<li class="search-empty">' + T.empty + '</li>'; return; }

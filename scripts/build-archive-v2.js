@@ -71,6 +71,34 @@ const PLACES = {
   }
 };
 
+const PLACE_TIMELINE = {
+  'tanta': [
+    ['٤ ديسمبر ١٩٥٦', 'ميلاد سمير صبحي في منطقة الحكمة بمدينة طنطا، في تذكار استشهاد القديس مرقوريوس أبي سيفين.'],
+    ['الطفولة والصبا', 'النشأة في كنيسة الملاك ميخائيل بطنطا على يد القس سوريال عبده.'],
+    ['١٩٨٠', 'التخرج في كلية التجارة بجامعة طنطا.'],
+    ['٢٠١٦', 'يوبيله في كاتدرائية الملاك ميخائيل بطنطا بحضور محبيه وآباء إيبارشية طنطا.']
+  ],
+  'deir-mawas': [
+    ['١٩٨٨', 'الانتقال إلى ديرمواس مع الأنبا أغابيوس تمهيدًا للرسامة، وفي العام نفسه سيم الأنبا أغابيوس أسقفًا للإيبارشية.'],
+    ['١١ فبراير ١٩٩١', 'السيامة الكهنوتية بكنيسة السيدة العذراء مريم بديرمواس.'],
+    ['٢١ مارس ١٩٩١', 'بداية الخدمة في الإيبارشية بعد أربعين يومًا بدير المحرق.'],
+    ['٢٢ يونيو ١٩٩٧', 'الترقية إلى رتبة القمص وبداية وكالة المطرانية.'],
+    ['٥ فبراير ٢٠٢٥', 'انتهاء الوكالة بعد نياحة الأنبا أغابيوس.'],
+    ['١٩ يونيو ٢٠٢٥', 'تجليس الأنبا بقطر أسقفًا للإيبارشية بكنيسة السيدة العذراء مريم بديرمواس.'],
+    ['٢ أغسطس ٢٠٢٥', 'رسم الأنبا بقطر ستة من آباء الإيبارشية قمامصة.']
+  ],
+  'dalga': [
+    ['١٩٨٦', 'تأسيس الإيبارشية المستقلة.'],
+    ['١٣ نوفمبر ١٩٨٨', 'سيامة الأنبا أغابيوس أسقفًا على الإيبارشية.'],
+    ['خدمة اليوم', 'دلجا شطر الإيبارشية الثاني، وترتبط بها مناسبات كنسية موثقة مثل عيد الأنبا أبرآم بدلجا.']
+  ],
+  'muharraq': [
+    ['بعد ١١ فبراير ١٩٩١', 'فترة روحية بدير السيدة العذراء بالمحرق بعد السيامة الكهنوتية.'],
+    ['١ مارس ١٩٩١', 'قداس استلام الذبيحة بدير المحرق.'],
+    ['٢١ مارس ١٩٩١', 'العودة إلى ديرمواس ودلجا لبداية الخدمة.']
+  ]
+};
+
 const PERIODS = [
   { slug: '1956-1980', name: '١٩٥٦–١٩٨٠: النشأة والتعليم في طنطا', from: 1956, to: 1980,
     facts: ['وُلد سمير صبحي في ٤ ديسمبر ١٩٥٦ في منطقة الحكمة بطنطا، في تذكار استشهاد القديس مرقوريوس أبي سيفين.',
@@ -336,13 +364,27 @@ function peopleHub(recs, sh) {
 function placePage(slug, recs, sh) {
   const P = PLACES[slug];
   const rs = recs.filter((r) => r.placeSlug === slug);
+  const card = (r) => '<a class="hall-card" href="/recordings/' + r.id + '"><span class="hall-title">' + esc(r.title) + '</span><span class="hall-meta">' + esc([r.year ? arNum(r.year) : '', r.place || '', r.duration || ''].filter(Boolean).join(' · ')) + '</span></a>';
   const list = rs.length
-    ? '<div class="hall-grid">' + rs.map((r) => '<a class="hall-card" href="/recordings/' + r.id + '"><span class="hall-title">' + esc(r.title) + '</span><span class="hall-meta">' + esc([r.year ? arNum(r.year) : '', r.duration || ''].filter(Boolean).join(' · ')) + '</span></a>').join('') + '</div>'
+    ? '<div class="hall-grid">' + rs.map(card).join('') + '</div>'
     : '<p>لا تسجيل في الأرشيف يحمل هذا المكان في عنوانه بعد.</p>';
+  const words = [P.name].concat(P.aliases || []);
+  const descRs = recs.filter((r) => {
+    if (r.placeSlug === slug) return false;
+    const scan = [r.title, String(r.descriptionSource || r.description || '').split('## Transcript')[0]].join(' ');
+    return words.some((w) => w.length > 2 && scan.indexOf(w) > -1);
+  }).slice(0, 10);
+  const descList = descRs.length
+    ? '<p class="src-note">تسجيلات لا يحمل عنوانها اسم المكان، لكن وصف الناشر على يوتيوب يذكره. النسبة هنا لوصف الناشر، لا لاستنتاج من الأرشيف.</p><div class="hall-grid">' + descRs.map(card).join('') + '</div>'
+    : '';
+  const tl = (PLACE_TIMELINE[slug] || []).map((x) => '<div class="tl"><span class="tl-date">' + esc(x[0]) + '</span><div><p class="tl-note">' + esc(x[1]) + '</p></div></div>').join('');
   const main = crumbs([['الرئيسية', '/'], ['الأماكن', '/places/'], [P.name, null]]) +
     '<section class="block"><div class="wrap"><p class="kicker">مكان في الأرشيف</p><h1>' + esc(P.name) + '</h1>' +
     P.intro.map((p) => '<p>' + esc(p) + '</p>').join('') +
+    (tl ? '<h2>محطات في هذا المكان</h2><div class="timeline">' + tl + '</div>' : '') +
     '<h2>التسجيلات المرتبطة</h2>' + list +
+    (rs.length ? '<p class="src-note"><a href="/recordings/?place=' + slug + '">كل تسجيلات المكان في القاعة</a></p>' : '') +
+    (descList ? '<h2>يذكرها وصف الناشر</h2>' + descList : '') +
     '<h2>صفحات مرتبطة</h2><ul class="rec-related">' + P.related.map((x) => '<li><a href="' + x[0] + '">' + esc(x[1]) + '</a></li>').join('') + '</ul>' +
     '<h2>مصادر هذه الصفحة</h2><ul class="src-list"><li>صفحة السيرة في هذا الأرشيف — <a href="/wissa">/wissa</a></li><li>صفحة تاريخ الإيبارشية — <a href="/diocese">/diocese</a></li><li>قائمة المراجع الكاملة — <a href="/sources">/sources</a></li></ul>' +
     '</div></section>';
