@@ -670,13 +670,38 @@ function patchFooters() {
   return n;
 }
 
+// ---------- إشعار القاعة على صفحة الصور والتسجيلات ----------
+function patchMediaNote(recs) {
+  const n = recs.length;
+  const ar = '<p id="rec-hall-note">وفي <a href="/recordings/">قاعة التسجيلات</a> اليوم ' + arNum(n) + ' تسجيلًا، كل واحد بصفحة مستقلة ومشغله وبياناته من مصدره.</p>';
+  const en = '<p id="rec-hall-note">The <a href="/recordings/">recordings hall</a> now holds ' + n + ' recordings, each with its own page, player and source data.</p>';
+  const patch = (file, note, marker) => {
+    if (!fs.existsSync(file)) return 0;
+    let html = fs.readFileSync(file, 'utf8');
+    const before = html;
+    if (html.indexOf('id="rec-hall-note"') > -1) {
+      html = html.replace(/<p id="rec-hall-note">[\s\S]*?<\/p>/, note);
+    } else {
+      const i = html.indexOf(marker);
+      if (i === -1) return 0;
+      const end = html.indexOf('</p>', i);
+      if (end === -1) return 0;
+      html = html.slice(0, end + 4) + '\n' + note + html.slice(end + 4);
+    }
+    if (html !== before) { fs.writeFileSync(file, html); return 1; }
+    return 0;
+  };
+  return patch(path.join(SITE, 'media.html'), ar, 'ما يغطيه القسم') + patch(path.join(SITE, 'media.html'), ar, 'ما يغطيه هذا القسم') +
+         patch(path.join(SITE, 'en', 'media.html'), en, 'What this section covers');
+}
+
 // ---------- تنفيذ ----------
 const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'recordings.json'), 'utf8'));
 const recs = raw.items.map(enrich).sort((a, b) => (b.year || 0) - (a.year || 0) || a.title.localeCompare(b.title));
 fs.writeFileSync(path.join(ROOT, 'data', 'recordings.json'),
   JSON.stringify({ version: raw.version || '2.0', generated: new Date().toISOString().slice(0, 10), count: recs.length, items: raw.items }, null, 1) + '\n');
 
-const patched = patchFooters();
+const patched = patchFooters() + patchMediaNote(recs);
 const sh = shell();
 fs.mkdirSync(path.join(SITE, 'recordings'), { recursive: true });
 for (const r of recs) fs.writeFileSync(path.join(SITE, 'recordings', r.id + '.html'), recPage(r, recs, sh));
