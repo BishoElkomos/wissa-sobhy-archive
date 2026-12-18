@@ -569,7 +569,7 @@ function buildSearch(recs) {
       r.channel || '', r.people.join(' '), peopleWords, GROUP_KEYS[r.group] || '', feast, extraPlaces, descExcerpt, 'تسجيل فيديو يوتيوب'];
     const xline = [r.group, r.place, r.eventYear ? String(r.eventYear) : '', r.duration || ''].filter(Boolean).join(' · ');
     const entry = { t: r.title, p: '/recordings/' + r.id, a: '', k: 'rec', x: xline,
-      n: norm(keys.join(' ')), y: r.year ? String(r.year) : '', pl: r.placeSlug || '' };
+      n: norm(keys.join(' ')), y: r.year ? String(r.year) : '', pl: r.placeSlug || '', pe: r.people };
     idx.push(entry);
     // مدخل إنجليزي: العناوين عربية، لكن الأسماء والمفاتيح اللاتينية تجعله يُوجد من بحث /en/search
     idx.push(Object.assign({}, entry, { l: 'en',
