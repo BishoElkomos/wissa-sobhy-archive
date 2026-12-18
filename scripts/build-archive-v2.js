@@ -104,10 +104,17 @@ const PERIODS = [
 ];
 
 const PEOPLE = {
-  'wissa': { name: 'القمص ويصا صبحي تادرس', url: '/wissa', role: 'صاحب الأرشيف — قمص كنيسة السيدة العذراء مريم بديرمواس', aliases: ['القمص ويصا', 'ابونا ويصا', 'سمير صبحي', 'ويصا صبحي', 'wissa sobhy'] },
-  'agabius': { name: 'المتنيح الأنبا أغابيوس', url: '/agabius', role: 'أسقف ثم مطران ديرمواس ودلجا ١٩٨٨–٢٠٢٥، وأبو القمص ويصا الروحي', aliases: ['الأنبا أغابيوس', 'اغابيوس', 'ميشيل نصيف', 'agapios'] },
-  'boktor': { name: 'الأنبا بقطر', url: '/boktor', role: 'أسقف إيبارشية ديرمواس ودلجا منذ ١ يونيو ٢٠٢٥', aliases: ['بقطر', 'دانيال الجورجي', 'boktor'] },
-  'zakaria': { name: 'الدياكون زكريا حكيم', url: null, role: 'دياكون يظهر مع القمص ويصا في صلوات القسمة والرشومات', aliases: ['زكريا حكيم', 'الدياكون زكريا'] }
+  'wissa': { name: 'القمص ويصا صبحي تادرس', url: '/wissa', role: 'صاحب الأرشيف — قمص كنيسة السيدة العذراء مريم بديرمواس',
+    aliases: ['القمص ويصا', 'ابونا ويصا', 'أبونا ويصا', 'سمير صبحي', 'ويصا صبحي', 'ويصا صبحي تادرس', 'القمص ويصا صبحي', 'ويصا صبحى', 'وِيصا',
+      'wissa sobhy', 'wissa sobhi', 'wessa sobhy', 'wisa sobhy', 'abouna wissa', 'fr wissa', 'father wissa', 'wissa sobhy tadros', 'bishoy elkomos archive'] },
+  'agabius': { name: 'المتنيح الأنبا أغابيوس', url: '/agabius', role: 'أسقف ثم مطران ديرمواس ودلجا ١٩٨٨–٢٠٢٥، وأبو القمص ويصا الروحي',
+    aliases: ['الأنبا أغابيوس', 'اغابيوس', 'أغابيوس', 'ميشيل نصيف', 'مطران ديرمواس', 'anba agapios', 'agapios', 'abba agapios'] },
+  'boktor': { name: 'الأنبا بقطر', url: '/boktor', role: 'أسقف إيبارشية ديرمواس ودلجا منذ ١ يونيو ٢٠٢٥',
+    aliases: ['بقطر', 'دانيال الجورجي', 'أسقف ديرمواس', 'anba boktor', 'boktor'] },
+  'tomas': { name: 'الأنبا توماس', url: null, role: 'مطران القوصية ومير، شارك الأنبا أغابيوس في وضع اليد عند سيامة القمص ويصا كاهنًا في ١١ فبراير ١٩٩١',
+    aliases: ['الأنبا توماس', 'انبا توماس', 'مطران القوصية', 'الأنبا توماس مطران القوصية ومير', 'anba thomas', 'thomas qusiya'] },
+  'zakaria': { name: 'الدياكون زكريا حكيم', url: null, role: 'دياكون يظهر مع القمص ويصا في صلوات القسمة والرشومات',
+    aliases: ['زكريا حكيم', 'الدياكون زكريا', 'zakaria hakim'] }
 };
 
 // ---------- تجهيز السجل ----------
@@ -137,9 +144,11 @@ function enrich(r) {
   out.placeFromTitle = !!place;
   // الأشخاص
   const ppl = ['wissa'];
-  if (/أغابيوس|اغابيوس/.test(t)) ppl.push('agabius');
-  if (/بقطر/.test(t)) ppl.push('boktor');
-  if (/زكريا/.test(t)) ppl.push('zakaria');
+  const scan = t + ' ' + String(r.descriptionSource || r.description || '').split('## Transcript')[0];
+  if (/أغابيوس|اغابيوس/.test(scan)) ppl.push('agabius');
+  if (/بقطر/.test(scan)) ppl.push('boktor');
+  if (/توماس/.test(scan)) ppl.push('tomas');
+  if (/زكريا/.test(scan)) ppl.push('zakaria');
   out.people = ppl;
   // الفترة
   const per = out.year ? PERIODS.find((p) => out.year >= p.from && out.year < p.to) : null;
@@ -284,6 +293,8 @@ function hall(recs, sh) {
 
   const js = '<script>(function(){var st={year:"",place:"",person:"",kindv:""};' +
     'var cards=[].slice.call(document.querySelectorAll(".hall-card"));var q=new URLSearchParams(location.search);' +
+    '["year","place","person","kindv"].forEach(function(k){var v=q.get(k);if(!v)return;st[k]=v;' +
+    'document.querySelectorAll(".hall-chip").forEach(function(x){if(x.dataset.kind===k&&x.dataset.value===v)x.classList.add("on");});});' +
     'if(q.get("group")){cards.forEach(function(c){c.dataset.groupq=c.dataset.group;});}' +
     'function apply(){var n=0;cards.forEach(function(c){var ok=(!st.year||c.dataset.year===st.year)&&(!st.place||c.dataset.place===st.place)&&' +
     '(!st.person||(" "+c.dataset.person+" ").indexOf(" "+st.person+" ")>-1)&&(!st.kindv||c.dataset.kindv===st.kindv);c.hidden=!ok;if(ok)n++;});' +
@@ -308,7 +319,8 @@ function peopleHub(recs, sh) {
     const P = PEOPLE[k];
     const n = recs.filter((r) => r.people.indexOf(k) > -1).length;
     return '<article class="rel-card"><h3>' + (P.url ? '<a href="' + P.url + '">' + esc(P.name) + '</a>' : esc(P.name)) + '</h3>' +
-      '<p>' + esc(P.role) + '</p><p class="src-note">' + (n ? 'يظهر في ' + arNum(n) + ' ' + plural(n) + ' في الأرشيف' : 'لا تسجيل باسمه في الأرشيف بعد') + '</p></article>';
+      '<p>' + esc(P.role) + '</p><p class="src-note">' + (n ? 'يظهر في ' + arNum(n) + ' ' + plural(n) + ' في الأرشيف' : 'لا تسجيل باسمه في الأرشيف بعد') + '</p>' +
+      (n ? '<p class="src-note"><a href="/recordings/?person=' + k + '">كل التسجيلات المرتبطة به</a></p>' : '') + '</article>';
   }).join('');
   const main = crumbs([['الرئيسية', '/'], ['الأشخاص', null]]) +
     '<section class="block"><div class="wrap"><p class="kicker">خرائط الأرشيف</p><h1>الأشخاص</h1>' +
@@ -343,7 +355,8 @@ function placesHub(recs, sh) {
     const P = PLACES[k];
     const n = recs.filter((r) => r.placeSlug === k).length;
     return '<article class="rel-card"><h3><a href="/places/' + k + '">' + esc(P.name) + '</a></h3><p>' + esc(P.intro[0].slice(0, 150)) + '…</p>' +
-      '<p class="src-note">' + (n ? arNum(n) + ' ' + plural(n) + ' مرتبطة بهذا المكان' : 'لا تسجيل مرتبط بعد') + '</p></article>';
+      '<p class="src-note">' + (n ? arNum(n) + ' ' + plural(n) + ' مرتبطة بهذا المكان' : 'لا تسجيل مرتبط بعد') + '</p>' +
+      (n ? '<p class="src-note"><a href="/recordings/?place=' + k + '">تسجيلات المكان في القاعة</a></p>' : '') + '</article>';
   }).join('');
   const main = crumbs([['الرئيسية', '/'], ['الأماكن', null]]) +
     '<section class="block"><div class="wrap"><p class="kicker">خرائط الأرشيف</p><h1>الأماكن</h1>' +
@@ -384,6 +397,32 @@ function periodsHub(recs, sh) {
     url: ORIGIN + '/periods/', main });
 }
 
+// ---------- مفاتيح البحث: أسماء وأماكن ومناسبات وسنوات ----------
+const GROUP_KEYS = {
+  'قداسات الأعياد': 'قداس قداسات عيد الأعياد الميلاد المجيد الغطاس الختان عرس قانا الجليل الصلح ليتورجية القداس الإلهي الغريغوري الباسيلي',
+  'صلوات القسمة': 'قسمة القسمة صلوات قسمة للآب قسمة للأبن الرشومات طلبة الصوم الكبير يونان صوم الميلاد',
+  'اعتراف الأب الكاهن': 'اعتراف الأب الكاهن الإيمان قانون الإيمان داخل القداس',
+  'أسبوع الآلام': 'أسبوع الآلام البصخة الجمعة العظيمة قطع الساعات الشعانين الزيتونة',
+  'سبت لعازر والقيامة': 'سبت لعازر سبت الفرح القيامة تمثيلية قصة سوسنة العفيفة',
+  'المطرانية والإيبارشية': 'مطرانية إيبارشية يوبيل أوبريت دفنة تجليس حكاية إيبارشية الكرسي',
+  'ظهور إعلامي وإهداءات': 'مداخلة إعلام قناة لوجوس ترنيمة إهداء ظهور تلفزيون',
+  'مناسبات وحفلات': 'حفلة مناسبة كلمة مؤتمر خريجين أسرة',
+  'قداس سيامة القمص ويصا — ١٩٩١': 'سيامة رسامة كهنوت قداس السيامة وضع اليد ١٩٩١',
+  'الأنبا بقطر': 'تجليس أسقف إيبارشية الأنبا بقطر'
+};
+const GLOBAL_KEYS = 'تسجيل تسجيلات فيديو فيلم مقطع مشاهدة يوتيوب قناة قداس ليتورجية عظة موعظة كلمة تأمل تعليم ترنيمة مديح تسبحة قسمة سيامة رسامة كهنوت قمصية وكيل مطرانية يوبيل عيد فضة كاهن قمص دياكون';
+const FEAST_KEYS = [
+  ['الميلاد', 'عيد الميلاد المجيد الكريسماس'], ['الغطاس', 'عيد الغطاس أبيفانيا'], ['الختان', 'عيد الختان'],
+  ['قيامة', 'عيد القيامة الفصح'], ['الصعود', 'عيد الصعود'], ['العنصرة', 'عيد العنصرة'], ['الشعانين', 'أحد الشعانين'],
+  ['الجمعة العظيمة', 'الجمعة العظيمة الصلب'], ['البصخة', 'البصخة'], ['يونان', 'صوم يونان'], ['الصوم الكبير', 'الصوم الكبير الأربعين'],
+  ['صوم الميلاد', 'صوم الميلاد'], ['قانا', 'عرس قانا الجليل'], ['لعازر', 'سبت لعازر'], ['سوسنة', 'سوسنة العفيفة'],
+  ['تجليس', 'تجليس'], ['يوبيل', 'يوبيل عيد فضة'], ['سيامة', 'سيامة رسامة'], ['القيامة', 'تمثيلية القيامة']
+];
+const EXTRA_PLACE_WORDS = [
+  ['حدائق القبة', 'حدائق القبه القبة الملاك البحري'], ['المنيا', 'المنيا المنياوي مغاغة بني مزار'], ['القوصية', 'القوصية قوصية مير'],
+  ['القاهرة', 'القاهرة القاهره العاصمة'], ['أسيوط', 'اسيوط أسيوط'], ['ديروط', 'ديروط'], ['سانت ماري', 'سانت ماري مدرسة'],
+  ['العباسية', 'العباسية العباسيه'], ['المقطم', 'المقطم']
+];
 // ---------- فهرس البحث ----------
 const ALIASES = {
   '/wissa': 'القمص ويصا صبحي تادرس سمير صبحي ابونا ويصا القمص ويصا ويسا كاهن ديرمواس wissa sobhy tadros',
@@ -395,7 +434,8 @@ const ALIASES = {
   '/recordings': 'تسجيلات قاعة فيديو يوتيوب قداسات عظات قسمة',
   '/people': 'أشخاص خرائط',
   '/places': 'أماكن خرائط',
-  '/periods': 'فترات زمنية خط زمني'
+  '/periods': 'فترات زمنية خط زمني',
+  '/people': 'أشخاص خرائط القمص ويصا الأنبا أغابيوس الأنبا بقطر الدياكون زكريا حكيم الأنبا توماس people'
 };
 function norm(s) {
   return String(s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '')
@@ -478,12 +518,24 @@ function buildSearch(recs) {
   idx.push(...parsePhotos());
   idx.push(...parseDocs());
   for (const r of recs) {
-    idx.push({ t: r.title, p: '/recordings/' + r.id, a: '', k: 'rec',
-      x: [r.group, r.place, r.eventYear ? String(r.eventYear) : '', r.duration || ''].filter(Boolean).join(' · '),
-      n: norm([r.title, r.group, r.place || '', r.eventYear || '', r.publishedAt || '', r.duration || '',
-        r.people.map((p) => PEOPLE[p] ? PEOPLE[p].name + ' ' + (PEOPLE[p].aliases || []).join(' ') : '').join(' '), 'تسجيل فيديو يوتيوب'].join(' ')),
-      y: r.year ? String(r.year) : '', pl: r.placeSlug || '' });
+    const scanT = [r.title, String(r.descriptionSource || r.description || '').split('## Transcript')[0]].join(' ');
+    const feast = FEAST_KEYS.filter((f) => scanT.indexOf(f[0]) > -1).map((f) => f[1]).join(' ');
+    const extraPlaces = EXTRA_PLACE_WORDS.filter((f) => scanT.indexOf(f[0]) > -1).map((f) => f[1]).join(' ');
+    const peopleWords = r.people.map((p) => PEOPLE[p] ? PEOPLE[p].name + ' ' + (PEOPLE[p].aliases || []).join(' ') : '').join(' ');
+    const descExcerpt = stripTags(String(r.descriptionSource || r.description || '').split('## Transcript')[0]).slice(0, 320);
+    const keys = [r.title, r.group, r.place || '', r.eventYear || '', r.publishedAt || '', r.duration || '',
+      r.channel || '', r.people.join(' '), peopleWords, GROUP_KEYS[r.group] || '', feast, extraPlaces, descExcerpt, 'تسجيل فيديو يوتيوب'];
+    const xline = [r.group, r.place, r.eventYear ? String(r.eventYear) : '', r.duration || ''].filter(Boolean).join(' · ');
+    const entry = { t: r.title, p: '/recordings/' + r.id, a: '', k: 'rec', x: xline,
+      n: norm(keys.join(' ')), y: r.year ? String(r.year) : '', pl: r.placeSlug || '' };
+    idx.push(entry);
+    // مدخل إنجليزي: العناوين عربية، لكن الأسماء والمفاتيح اللاتينية تجعله يُوجد من بحث /en/search
+    idx.push(Object.assign({}, entry, { l: 'en',
+      n: norm([keys.join(' '), 'recording video youtube liturgy mass sermon hymn archive coptic church deir mawas'].join(' ')) }));
   }
+  for (const k of Object.keys(PLACES)) if (fs.existsSync(path.join(SITE, 'places', k + '.html'))) idx.push(...parsePage('places/' + k + '.html', 'places/' + k + '.html'));
+  for (const pp of PERIODS) if (fs.existsSync(path.join(SITE, 'periods', pp.slug + '.html'))) idx.push(...parsePage('periods/' + pp.slug + '.html', 'periods/' + pp.slug + '.html'));
+  idx.push(...parsePage('people.html', 'people.html'));
   fs.writeFileSync(path.join(SITE, 'search.json'), JSON.stringify(idx));
   return idx.length;
 }

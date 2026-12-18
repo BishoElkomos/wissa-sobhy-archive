@@ -105,6 +105,7 @@
 
   fetch('/search.json').then(function (r) { return r.json(); }).then(function (all) {
     data = all.filter(function (x) {
+      if (x.l) return x.l === lang;
       var isEn = x.p === '/en' || x.p.indexOf('/en/') === 0;
       return (lang === 'en') === isEn;
     });
