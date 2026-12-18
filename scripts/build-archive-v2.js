@@ -303,6 +303,15 @@ function recPage(rec, all, sh) {
   return page(sh, { title: rec.title, desc: desc.slice(0, 180), url, main, ld });
 }
 
+// فهرس بالمناسبات: كل مجموعة وعددها ورابطها المفلتر
+function indexBlock(recs) {
+  const byGroup = {};
+  recs.forEach((r) => { byGroup[r.group] = (byGroup[r.group] || 0) + 1; });
+  const rows = Object.keys(byGroup).sort((a, b) => byGroup[b] - byGroup[a] || a.localeCompare(b))
+    .map((g) => '<li><a href="/recordings?group=' + encodeURIComponent(g) + '">' + esc(g) + '</a> <span class="src-note">' + arNum(byGroup[g]) + ' ' + plural(byGroup[g]) + '</span></li>').join('');
+  return '<h2>فهرس بالمناسبات</h2><p class="src-note">التسجيلات مجمّعة كما صنّفها ناشرها، والعدد أمام كل مجموعة.</p><ul class="rec-related">' + rows + '</ul>';
+}
+
 // ---------- قاعة التسجيلات ----------
 function hall(recs, sh) {
   const years = [...new Set(recs.map((r) => r.year).filter(Boolean))].sort((a, b) => b - a);
@@ -329,6 +338,7 @@ function hall(recs, sh) {
     row('person', 'الشخص', people.map((p) => chip('person', p, PEOPLE[p].name, false))) +
     row('kindv', 'النوع', kinds.map((k) => chip('kindv', k[0], k[1], false))) +
     '<div class="hall-grid">' + cards + '</div><p class="hall-empty" hidden>لا تسجيلات بهذه الفلاتر.</p>' +
+    indexBlock(recs) +
     '<h2>خرائط الأرشيف</h2><ul class="rec-related"><li><a href="/people">الأشخاص</a> — من يظهر في الأرشيف ومن له صفحة فيه</li>' +
     '<li><a href="/places/">الأماكن</a> — طنطا وديرمواس ودلجا ودير المحرق</li>' +
     '<li><a href="/periods/">الفترات</a> — ست فترات من ١٩٥٦ إلى اليوم</li></ul>' +
@@ -360,10 +370,15 @@ function hall(recs, sh) {
 function peopleHub(recs, sh) {
   const cards = Object.keys(PEOPLE).map((k) => {
     const P = PEOPLE[k];
-    const n = recs.filter((r) => r.people.indexOf(k) > -1).length;
+    const mine = recs.filter((r) => r.people.indexOf(k) > -1);
+    const n = mine.length;
+    const few = mine.slice(0, 4).map((r) => '<li><a href="/recordings/' + r.id + '">' + esc(r.title) + '</a>' +
+      (r.year ? ' <span class="src-note">' + arNum(r.year) + '</span>' : '') + '</li>').join('');
     return '<article class="rel-card"><h3>' + (P.url ? '<a href="' + P.url + '">' + esc(P.name) + '</a>' : esc(P.name)) + '</h3>' +
       '<p>' + esc(P.role) + '</p><p class="src-note">' + (n ? 'يظهر في ' + arNum(n) + ' ' + plural(n) + ' في الأرشيف' : 'لا تسجيل باسمه في الأرشيف بعد') + '</p>' +
-      (n ? '<p class="src-note"><a href="/recordings/?person=' + k + '">كل التسجيلات المرتبطة به</a></p>' : '') + '</article>';
+      (n ? '<ul class="rec-related">' + few + '</ul>' : '') +
+      (n ? '<p class="src-note"><a href="/recordings/?person=' + k + '">' + (n > 4 ? 'و' + arNum(n - 4) + ' غيرها — ' : '') + 'كل التسجيلات المرتبطة به</a></p>' : '') +
+      '</article>';
   }).join('');
   const main = crumbs([['الرئيسية', '/'], ['الأشخاص', null]]) +
     '<section class="block"><div class="wrap"><p class="kicker">خرائط الأرشيف</p><h1>الأشخاص</h1>' +
