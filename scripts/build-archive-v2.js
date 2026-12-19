@@ -29,7 +29,8 @@ const GROUP_META = {
   'ظهور إعلامي وإهداءات': { kind: 'media', note: 'مداخلات إعلامية وإهداءات نشرت باسم القمص ويصا.' },
   'الأنبا بقطر': { kind: 'event', note: 'مناسبات مرتبطة بالأنبا بقطر أسقف الإيبارشية الحالي.' },
   'مناسبات وحفلات': { kind: 'event', note: 'كلمات في حفلات ومناسبات.' },
-  'ملوي': { kind: 'event', note: 'تسجيل من ملوي (معصرة البلكية)؛ المناسبة (عيد أبي سفين) مذكورة في عنوان التسجيل.' }
+  'ملوي': { kind: 'event', note: 'تسجيل من ملوي (معصرة البلكية)؛ المناسبة (عيد أبي سفين) مذكورة في عنوان التسجيل.' },
+  'قراءة السنكسار': { kind: 'prayer', note: 'قراءات السنكسار داخل الكنيسة، مسجّلة في مكانها وتاريخها.' }
 };
 
 const PLACES = {
@@ -252,10 +253,12 @@ function recPage(rec, all, sh) {
   const cleanDesc = (t) => String(t || '').split('## Transcript')[0].split('Transcript')[0].replace(/\s+/g, ' ').trim();
   const desc = clip(cleanDesc(rec.descriptionSource || rec.description) || (rec.title + ' — تسجيل من قنوات الناشرين على يوتيوب، محفوظ في أرشيف القمص ويصا صبحي تادرس.'), 600);
   const meta = [];
-  if (rec.eventYear) meta.push('<span>سنة المناسبة: ' + arNum(rec.eventYear) + (rec.yearFromTitle ? '' : ' <em class="src-note">(من اسم المجموعة)</em>') + '</span>');
+  if (rec.eventYear && !rec.hideEventYear) meta.push('<span>سنة المناسبة: ' + arNum(rec.eventYear) + (rec.yearFromTitle ? '' : ' <em class="src-note">(من اسم المجموعة)</em>') + '</span>');
   if (rec.publishedLabel) meta.push('<span>نُشر على يوتيوب: ' + rec.publishedLabel + '</span>');
+  if (rec.date) { const [dy, dm, dd] = String(rec.date).split('-').map(Number); if (dy && dm && dd) meta.push('<span>تاريخ التسجيل: ' + arNum(dd) + ' ' + MONTHS[dm - 1] + ' ' + arNum(dy) + '</span>'); }
   if (rec.channel) meta.push('<span>القناة: ' + esc(rec.channel) + '</span>');
-  if (rec.place) meta.push('<span>المكان: <a href="/places/' + rec.placeSlug + '">' + esc(rec.place) + '</a>' + (rec.placeFromTitle ? ' <em class="src-note">(من العنوان)</em>' : '') + '</span>');
+  if (rec.church) meta.push('<span>المكان: <a href="/places/' + rec.placeSlug + '">' + esc(rec.church) + '</a></span>');
+  else if (rec.place) meta.push('<span>المكان: <a href="/places/' + rec.placeSlug + '">' + esc(rec.place) + '</a>' + (rec.placeFromTitle && rec.placeSource !== 'provided' ? ' <em class="src-note">(من العنوان)</em>' : '') + '</span>');
   if (rec.duration) meta.push('<span>' + esc(rec.duration) + '</span>');
 
   const links = [];
@@ -272,13 +275,15 @@ function recPage(rec, all, sh) {
     '<p class="kicker"><a href="/recordings?group=' + encodeURIComponent(rec.group) + '">' + esc(rec.group) + '</a></p>' +
     '<h1>' + esc(rec.title) + '</h1>' +
     '<div class="rec-meta">' + meta.join('') + '</div>' +
-    '<div class="player" data-yt="' + esc(rec.youtubeId) + '">' +
-    (thumbOk ? '<img src="' + esc(rec.thumbnail) + '" alt="' + esc(rec.title) + '" width="1280" height="720">' : '') +
-    '<button type="button" class="play" aria-label="تشغيل التسجيل">▶ تشغيل</button></div>' +
+    (rec.provider === 'drive'
+      ? '<div class="player" style="max-width:420px;aspect-ratio:9/16"><iframe src="https://drive.google.com/file/d/' + esc(rec.driveId) + '/preview" title="' + esc(rec.title) + '" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>'
+      : '<div class="player" data-yt="' + esc(rec.youtubeId) + '">' +
+        (thumbOk ? '<img src="' + esc(rec.thumbnail) + '" alt="' + esc(rec.title) + '" width="1280" height="720">' : '') +
+        '<button type="button" class="play" aria-label="تشغيل التسجيل">▶ تشغيل</button></div>') +
     '<p class="rec-desc">' + esc(desc) + '</p>' +
     (rec.descriptionSource ? '<p class="rec-src">الوصف أعلاه بقلم الناشر على يوتيوب، ولم يُحرَّر.</p>' : '') +
     ((rec.copies && rec.copies.length) ? '<h2>نسخ أخرى من نفس التسجيل</h2><ul class="rec-related">' + rec.copies.map(function (c) { return '<li><a href="' + esc(c.url) + '" rel="noopener">نسخة على قناة ' + esc(c.channel) + ' ↗</a></li>'; }).join('') + '</ul>' : '') +
-    '<ul class="rec-links"><li><a href="' + esc(rec.url) + '" rel="noopener">فتح التسجيل على يوتيوب ↗</a></li>' +
+    '<ul class="rec-links"><li><a href="' + esc(rec.url) + '" rel="noopener">' + (rec.provider === 'drive' ? 'فتح التسجيل على درايف ↗' : 'فتح التسجيل على يوتيوب ↗') + '</a></li>' +
     '<li><a href="/recordings/">قاعة التسجيلات</a></li><li><a href="/media">الصور والتسجيلات</a></li></ul>' +
     '<h2>مرتبط في الأرشيف</h2><ul class="rec-related">' + links.join('') + '</ul>' +
     (rec.parts && rec.parts.length ? '<h2>أجزاء هذا القداس</h2><p class="src-note">هذا هو التسجيل الكامل في ملف واحد. الأجزاء الثلاثة منشورة منفصلة كما نشرها صاحب القناة في ٢٠١٧، وكل جزء محفوظ في الأرشيف بصفحته.</p><ul class="rec-related">' +
@@ -289,9 +294,9 @@ function recPage(rec, all, sh) {
 
   const ld = [{
     '@context': 'https://schema.org', '@type': 'VideoObject', '@id': url + '#video', name: rec.title, description: desc,
-    url, embedUrl: 'https://www.youtube-nocookie.com/embed/' + rec.youtubeId, contentUrl: rec.url,
+    url, embedUrl: rec.provider === 'drive' ? 'https://drive.google.com/file/d/' + rec.driveId + '/preview' : 'https://www.youtube-nocookie.com/embed/' + rec.youtubeId, contentUrl: rec.url,
     thumbnailUrl: rec.thumbnail ? ORIGIN + rec.thumbnail : undefined,
-    uploadDate: rec.publishedAt || undefined,
+    uploadDate: rec.date || rec.publishedAt || undefined,
     isPartOf: { '@type': 'CollectionPage', '@id': ORIGIN + '/recordings/#collection' },
     about: { '@id': ORIGIN + '/wissa#person' }
   }, {
