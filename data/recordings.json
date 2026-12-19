@@ -1,8 +1,24 @@
 {
  "version": "2.0",
- "generated": "2026-12-18",
- "count": 53,
+ "generated": "2026-12-19",
+ "count": 54,
  "items": [
+  {
+   "id": "drv-synaxarion-8-kiahk-2026",
+   "title": "القمص ويصا صبحي يقرأ سنكسار ٨ كيهك — دير الشهيد العظيم مارجرجس بالخطاطبة، ١٧ ديسمبر ٢٠٢٦",
+   "group": "قراءة السنكسار",
+   "duration": "١٠ د",
+   "description": "تسجيل كامل من دير الشهيد العظيم مارجرجس الروماني بالخطاطبة: يقرأ القمص ويصا صبحي تادرس — كاهن كنيسة السيدة العذراء مريم بديرمواس — سنكسار ٨ كيهك ١٧٤٣، الموافق ١٧ ديسمبر ٢٠٢٦.",
+   "thumbnail": "/photos/yt-3xU8mSXiiEw.jpg",
+   "url": "https://www.youtube.com/watch?v=3xU8mSXiiEw",
+   "date": "2026-12-17",
+   "placeFromTitle": true,
+   "sourceId": null,
+   "verifiedAt": "2026-12-19",
+   "placeSource": "provided",
+   "hideEventYear": true,
+   "youtubeId": "3xU8mSXiiEw"
+  },
   {
    "id": "yt--8BNBMay3oE",
    "youtubeId": "-8BNBMay3oE",
