@@ -249,3 +249,41 @@
 .arch-site .rec-head .all{font-size:13.5px;font-weight:600;color:var(--jade);text-decoration:none;white-space:nowrap}
 .arch-site .rec-head .all:hover{text-decoration:underline}
 @media(max-width:760px){.arch-site .rec-head{margin-top:30px}.arch-site .rec-chip{font-size:12px;padding:5px 12px}}
+
+/* ==========================================================================
+   Phase 0 — 2026-12-29: hero أقصر على الموبايل + أهداف لمس ٤٤px
+   (طبقة إضافية فقط — مفيش أي قاعدة قديمة اتشالت)
+   ========================================================================== */
+@media (max-width:760px){
+  .arch-site .hero{padding:16px 0 28px}
+  .arch-site .hero .wrap{gap:18px}
+  .arch-site .portrait img{max-height:34vh;object-fit:cover;object-position:center 18%}
+  .arch-site .hero h1{font-size:1.6rem;line-height:1.42}
+  .arch-site .hero .lede{font-size:16px;line-height:1.8;margin-top:10px}
+  .arch-site .menu a,
+  .arch-site .tools a,
+  .arch-site .tools button,
+  .arch-site nav.main a,
+  .arch-site footer a,
+  .arch-site .fine a,
+  .arch-site .ms-body h3 a,
+  .arch-site .rec-link a{min-height:44px;display:inline-flex;align-items:center}
+  .arch-site .btn,
+  .arch-site .chip,
+  .arch-site .hall-chip{min-height:44px;display:inline-flex;align-items:center;padding-block:10px}
+}
+
+/* Phase 0 — تكميل أهداف اللمس: عناصر التنقل ٤٤px، والروابط الجوّه النص ٢٤px
+   (استثناء WCAG 2.5.8 للروابط السطرية — رفعها ل٤٤ كان هيكسر تدفّق الفقرة) */
+@media (max-width:760px){
+  .arch-site .wordmark,
+  .arch-site .index-pills a{min-height:44px;display:inline-flex;align-items:center}
+  .arch-site p a,
+  .arch-site li a,
+  .arch-site .tl-link,
+  .arch-site .fine a{display:inline-block;padding-block:3px}
+}
+
+@media (max-width:760px){
+  .arch-site .tl-link{min-height:44px;display:inline-flex;align-items:center}
+}
