@@ -261,8 +261,6 @@
   .arch-site .hero h1{font-size:1.6rem;line-height:1.42}
   .arch-site .hero .lede{font-size:16px;line-height:1.8;margin-top:10px}
   .arch-site .menu a,
-  .arch-site .tools a,
-  .arch-site .tools button,
   .arch-site nav.main a,
   .arch-site footer a,
   .arch-site .fine a,
@@ -271,12 +269,16 @@
   .arch-site .btn,
   .arch-site .chip,
   .arch-site .hall-chip{min-height:44px;display:inline-flex;align-items:center;padding-block:10px}
+  .arch-site .tools a,
+  .arch-site .tools button{min-height:44px;padding-block:11px}
 }
 
 /* Phase 0 — تكميل أهداف اللمس: عناصر التنقل ٤٤px، والروابط الجوّه النص ٢٤px
    (استثناء WCAG 2.5.8 للروابط السطرية — رفعها ل٤٤ كان هيكسر تدفّق الفقرة) */
 @media (max-width:760px){
-  .arch-site .wordmark,
+  /* .wordmark بيفضل block عشان الاسم والتاريخ يفضلوا فوق بعض، ومينفعش
+     inline-flex: بيوسّع الهيدر ويزق أدوات البحث والقائمة بره الشاشة */
+  .arch-site .wordmark{min-height:44px;padding-block:6px}
   .arch-site .index-pills a{min-height:44px;display:inline-flex;align-items:center}
   .arch-site p a,
   .arch-site li a,
