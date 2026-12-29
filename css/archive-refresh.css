@@ -223,3 +223,69 @@
   .arch-site *{transition:none!important}
   .arch-site .hall-card:hover,.arch-site .rel-card:hover,.arch-site .rc-go:hover{transform:none}
 }
+
+/* ===== بلاطات البيانات في صفحات التسجيلات + شارة الفئة (جولة ديسمبر ٢٠٢٦) ===== */
+.arch-site .rec-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:20px 0 24px;padding:0;border:0;background:none}
+.arch-site .rec-tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;text-align:right}
+.arch-site .rec-tile>span{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.arch-site .rec-tile>b{display:block;font-size:15px;font-weight:600;color:var(--ink);line-height:1.5}
+.arch-site .rec-tile a{color:var(--jade);text-decoration:none}
+.arch-site .kicker{background:none;border:0;padding:0;letter-spacing:0}
+.arch-site .kicker a{display:inline-block;background:color-mix(in srgb,var(--jade) 12%,#fff);color:var(--jade);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;text-decoration:none}
+.arch-site .kicker a:hover{background:color-mix(in srgb,var(--jade) 18%,#fff)}
+@media(max-width:760px){.arch-site .rec-meta{grid-template-columns:1fr 1fr;gap:8px}.arch-site .rec-tile{padding:10px 12px}.arch-site .rec-tile:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* شارات الحالة + رأس قسم «عن المادة» */
+.arch-site .rec-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.arch-site .rec-chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;border:1px solid transparent}
+.arch-site .rec-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.8}
+.arch-site .rec-chip.srcdoc{background:color-mix(in srgb,var(--jade) 12%,#fff);color:var(--jade)}
+.arch-site .rec-chip.vidchip{background:color-mix(in srgb,var(--copper) 15%,#fff);color:var(--copper-ink)}
+.arch-site .rec-chip.ritechip{background:color-mix(in srgb,#3b6ea5 13%,#fff);color:#2b5178}
+.arch-site .rec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:38px 0 12px}
+.arch-site .rec-head .eyebrow{display:block;font-size:12.5px;font-weight:600;color:var(--copper-ink);margin:0 0 6px}
+.arch-site .rec-head h2{margin:0;border-right:5px solid var(--jade);padding-right:14px;border-radius:2px}
+.arch-site section.block .rec-head h2::before,.arch-site .rec-head h2::before{display:none!important;content:none!important;width:0!important;height:0!important;margin:0!important}
+.arch-site .rec-head .all{font-size:13.5px;font-weight:600;color:var(--jade);text-decoration:none;white-space:nowrap}
+.arch-site .rec-head .all:hover{text-decoration:underline}
+@media(max-width:760px){.arch-site .rec-head{margin-top:30px}.arch-site .rec-chip{font-size:12px;padding:5px 12px}}
+
+/* ==========================================================================
+   Phase 0 — 2026-12-29: hero أقصر على الموبايل + أهداف لمس ٤٤px
+   (طبقة إضافية فقط — مفيش أي قاعدة قديمة اتشالت)
+   ========================================================================== */
+@media (max-width:760px){
+  .arch-site .hero{padding:16px 0 28px}
+  .arch-site .hero .wrap{gap:18px}
+  .arch-site .portrait img{max-height:34vh;object-fit:cover;object-position:center 18%}
+  .arch-site .hero h1{font-size:1.6rem;line-height:1.42}
+  .arch-site .hero .lede{font-size:16px;line-height:1.8;margin-top:10px}
+  .arch-site .menu a,
+  .arch-site nav.main a,
+  .arch-site footer a,
+  .arch-site .fine a,
+  .arch-site .ms-body h3 a,
+  .arch-site .rec-link a{min-height:44px;display:inline-flex;align-items:center}
+  .arch-site .btn,
+  .arch-site .chip,
+  .arch-site .hall-chip{min-height:44px;display:inline-flex;align-items:center;padding-block:10px}
+  .arch-site .tools a,
+  .arch-site .tools button{min-height:44px;padding-block:11px}
+}
+
+/* Phase 0 — تكميل أهداف اللمس: عناصر التنقل ٤٤px، والروابط الجوّه النص ٢٤px
+   (استثناء WCAG 2.5.8 للروابط السطرية — رفعها ل٤٤ كان هيكسر تدفّق الفقرة) */
+@media (max-width:760px){
+  /* .wordmark بيفضل block عشان الاسم والتاريخ يفضلوا فوق بعض، ومينفعش
+     inline-flex: بيوسّع الهيدر ويزق أدوات البحث والقائمة بره الشاشة */
+  .arch-site .wordmark{min-height:44px;padding-block:6px}
+  .arch-site .index-pills a{min-height:44px;display:inline-flex;align-items:center}
+  .arch-site p a,
+  .arch-site li a,
+  .arch-site .tl-link,
+  .arch-site .fine a{display:inline-block;padding-block:3px}
+}
+
+@media (max-width:760px){
+  .arch-site .tl-link{min-height:44px;display:inline-flex;align-items:center}
+}

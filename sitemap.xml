@@ -1,129 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://abonawessa.pages.dev/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/en/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/wissa</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/wissa"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/wissa"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/wissa"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/en/wissa</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/wissa"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/wissa"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/wissa"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/agabius</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/agabius"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/agabius"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/agabius"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/en/agabius</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/agabius"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/agabius"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/agabius"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/boktor</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/boktor"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/boktor"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/boktor"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/en/boktor</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/boktor"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/boktor"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/boktor"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/diocese</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/diocese"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/diocese"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/diocese"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/en/diocese</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/diocese"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/diocese"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/diocese"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/media</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/media"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/media"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/media"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/en/media</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/media"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/media"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/media"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/sources</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/sources"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/sources"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/sources"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/en/sources</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/sources"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/sources"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/sources"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/about</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/about"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/about"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/about"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/en/about</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/about"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/about"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/about"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/search</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/search"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/search"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/search"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://abonawessa.pages.dev/en/search</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abonawessa.pages.dev/en/search"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://abonawessa.pages.dev/search"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abonawessa.pages.dev/search"/>
-      <lastmod>2026-11-26</lastmod>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://abonawessa.pages.dev/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/about</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/agabius</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/boktor</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/diocese</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/documents</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/en/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/en/about</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/en/agabius</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/en/boktor</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/en/diocese</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/en/documents</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/en/media</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/en/search</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/en/sources</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/en/wissa</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/media</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/people</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/periods/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/periods/1956-1980</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/periods/1980-1988</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/periods/1988-1991</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/periods/1991-1997</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/periods/1997-2025</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/periods/2025-now</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/places/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/places/dalga</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/places/deir-mawas</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/places/khatatba</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/places/mallawi</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/places/muharraq</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/places/tanta</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt--8BNBMay3oE</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/drv-synaxarion-8-kiahk-2026</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt--KtOll0FbTg</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-0JO_Ea_TQY8</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-0qH3EvbSmAI</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-2wNJR2QUFik</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-4Kuqee6u5pY</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-5EbuIq-kjiY</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-AMiq68bNtYQ</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-AU6EH1kJhzM</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-AdZwBROY8xA</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-DSw8J78Wk5U</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-EjohD7Jp41I</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-ExpKT-F8cSM</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-I-Rcp19RrTc</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-I-wSK-XKdwI</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-IbUWResF834</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-LyZ2MAEFYns</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-NNbsG3XeTgs</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-OcJ1Uhuq2VM</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-RewyBd6OHU0</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-SH5HOeteA6c</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-St4EohYXdBA</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-TeiTrC1kFlY</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-VG_RpOU-6D8</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-Vw0-kWidT7w</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-W5EDwa8IIc8</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-WLF1Xzkc-VQ</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-__UruevrtAk</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-dl974xNjzfM</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-eHdm9alIuZQ</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-gV03k8ARh44</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-gdO4tsXQmUI</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-gkPEmo2iDr4</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-hnIZh-KjqiA</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-hr1LDPdFmnU</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-iij8XGqJIfE</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-jl5Glw1vS0g</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-jnKgYmla2O0</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-kgdkaV-C3jo</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-lZLyo0X8Nbc</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-ls-c0qyHvIQ</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-nAuXoq8efx0</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-oHBWwhmAT0M</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-p1LP6gH_8QE</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-pRvgDg67ws8</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-p_tISJ9d1qY</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-pbMXmU8Ve_4</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-phsIgSpe4g4</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-qGmn8qOyeOE</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-sksiuJYKLT8</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-taVCMJHybj4</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-uqY4YAZKqCs</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/recordings/yt-vGpv4miRfog</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/search</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/sources</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abonawessa.pages.dev/wissa</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>
