@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /data/
+Disallow: /exports/
 
 Sitemap: https://abonawessa.pages.dev/sitemap.xml
