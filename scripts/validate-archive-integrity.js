@@ -4,7 +4,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data');
-const WEBSITE = path.join(ROOT, 'website');
+const WEBSITE = path.join(ROOT, 'site');
 const errors = [];
 const warnings = [];
 
